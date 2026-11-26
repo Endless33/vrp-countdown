@@ -5,2677 +5,831 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05090f">
-<meta name="description" content="Veil Routing Protocol. Continuity-first networking, public engineering validation, protected runtime and selective enterprise evaluation. Published 2027 pilot pricing schedule.">
-
+<meta name="description" content="Veil Routing Protocol. Continuity-first networking, public engineering validation, protected runtime and selective enterprise evaluation.">
 <title>VRP — Enterprise Engineering & Pilot Access</title>
-
 <style>
-:root {
-  color-scheme:dark;
-  --bg:#05090f;
-  --panel:#0b1521;
-  --panel2:#101e2d;
-  --line:#263c50;
-  --text:#f1f7ff;
-  --muted:#a1b4c8;
-  --cyan:#5be1ff;
-  --green:#57ffb0;
-  --amber:#ffc66d;
-  --red:#ff7885;
-}
-
-* {
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-}
-
-body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% 0%,#12304a 0%,transparent 28%),
-    radial-gradient(ellipse at 100% 45%,#09251f 0%,transparent 30%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
-  line-height:1.65;
-}
-
-button,input,select {
-  font:inherit;
-}
-
-button,a {
-  -webkit-tap-highlight-color:transparent;
-}
-
-a {
-  color:var(--cyan);
-  text-decoration:none;
-}
-
-a:hover {
-  text-decoration:underline;
-}
-
-a:focus-visible,
-button:focus-visible,
-select:focus-visible {
-  outline:3px solid var(--cyan);
-  outline-offset:4px;
-}
-
-.container {
-  width:min(1220px,92%);
-  margin:auto;
-}
-
-.skip-link {
-  position:absolute;
-  top:-100px;
-  left:15px;
-  padding:12px;
-  background:var(--cyan);
-  color:#04121b;
-  z-index:100;
-}
-
-.skip-link:focus {
-  top:10px;
-}
-
-header {
-  position:sticky;
-  top:0;
-  z-index:50;
-  background:rgba(5,9,15,.96);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(16px);
-}
-
-nav {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  min-height:74px;
-  gap:24px;
-}
-
-.logo {
-  color:white;
-  font-size:26px;
-  font-weight:950;
-  letter-spacing:4px;
-  white-space:nowrap;
-}
-
-.logo span {
-  color:var(--cyan);
-}
-
-.nav-links {
-  display:flex;
-  align-items:center;
-  gap:22px;
-  overflow-x:auto;
-  scrollbar-width:none;
-}
-
-.nav-links::-webkit-scrollbar {
-  display:none;
-}
-
-.nav-links a {
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  white-space:nowrap;
-}
-
-section {
-  padding:76px 0;
-  scroll-margin-top:90px;
-}
-
-.hero {
-  position:relative;
-  overflow:hidden;
-  padding:90px 0 70px;
-  text-align:center;
-}
-
-.hero::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background-image:
-    linear-gradient(rgba(91,225,255,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(91,225,255,.035) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:linear-gradient(black,transparent);
-}
-
-.hero .container {
-  position:relative;
-}
-
-.eyebrow {
-  display:inline-block;
-  padding:9px 16px;
-  border:1px solid #35546d;
-  border-radius:6px;
-  background:#0b1927;
-  color:var(--cyan);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-h1 {
-  margin:25px 0 10px;
-  font-size:clamp(72px,13vw,156px);
-  line-height:1;
-  font-weight:950;
-  letter-spacing:8px;
-  text-shadow:0 0 80px rgba(91,225,255,.17);
-}
-
-.hero-name {
-  color:var(--cyan);
-  font-size:clamp(15px,3vw,26px);
-  font-weight:900;
-  letter-spacing:4px;
-}
-
-.slogan {
-  margin-top:28px;
-  font-size:clamp(25px,4vw,46px);
-  font-weight:950;
-  letter-spacing:1px;
-  line-height:1.3;
-}
-
-.slogan span {
-  color:var(--green);
-}
-
-.lead {
-  max-width:790px;
-  margin:24px auto;
-  color:var(--muted);
-  font-size:16px;
-}
-
-.section-label {
-  color:var(--cyan);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:3px;
-}
-
-h2 {
-  margin:12px 0 22px;
-  font-size:clamp(29px,4vw,46px);
-  line-height:1.2;
-  letter-spacing:-.7px;
-}
-
-h3 {
-  margin:0 0 12px;
-  line-height:1.4;
-}
-
-.muted {
-  color:var(--muted);
-}
-
-.small {
-  font-size:12px;
-}
-
-.buttons {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:28px;
-}
-
-.btn {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:46px;
-  padding:13px 22px;
-  border:1px solid #35536b;
-  border-radius:7px;
-  background:#122237;
-  color:white;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:.8px;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:transform .2s,border-color .2s;
-}
-
-.btn:hover {
-  transform:translateY(-2px);
-  border-color:var(--cyan);
-  text-decoration:none;
-}
-
-.btn.primary {
-  background:var(--cyan);
-  border-color:var(--cyan);
-  color:#04121b;
-}
-
-.btn:disabled {
-  opacity:.45;
-  cursor:not-allowed;
-  transform:none;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-  margin-top:30px;
-}
-
-.card {
-  padding:25px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:linear-gradient(145deg,#101e2d,#09121c);
-  transition:border-color .2s,transform .2s;
-}
-
-.card:hover {
-  border-color:#46718b;
-  transform:translateY(-3px);
-}
-
-.card-number {
-  color:var(--cyan);
-  font-family:Consolas,monospace;
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.card h3 {
-  margin-top:14px;
-  font-size:19px;
-}
-
-.card p {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:0;
-}
-
-.status-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  max-width:950px;
-  margin:32px auto;
-}
-
-.status-cell {
-  padding:19px 12px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#0a1420;
-}
-
-.status-cell strong {
-  display:block;
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-.status-cell span {
-  display:block;
-  margin-top:7px;
-  font-size:12px;
-  color:var(--muted);
-}
-
-.countdown-panel {
-  max-width:950px;
-  margin:38px auto 0;
-  padding:35px;
-  border:1px solid #35617a;
-  border-radius:16px;
-  background:
-    radial-gradient(ellipse at 50% 0%,#16344b,transparent 65%),
-    #080f19;
-  box-shadow:0 0 70px rgba(91,225,255,.08);
-}
-
-.sound-toggle {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  min-height:45px;
-  padding:12px 22px;
-  border:1px solid #326078;
-  border-radius:7px;
-  background:#071723;
-  color:var(--cyan);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:1.5px;
-  cursor:pointer;
-}
-
-.sound-toggle.active {
-  color:var(--green);
-  border-color:var(--green);
-  box-shadow:0 0 20px rgba(87,255,176,.12);
-}
-
-.sound-indicator,
-.live-dot {
-  display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:currentColor;
-  box-shadow:0 0 12px currentColor;
-}
-
-.water-clock-caption {
-  margin:16px 0 28px;
-  color:#8caac0;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
-.live-label {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:var(--green);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.current-offer {
-  padding:22px 0;
-}
-
-.current-price {
-  color:var(--green);
-  font-size:clamp(42px,9vw,88px);
-  font-weight:950;
-  line-height:1.25;
-  letter-spacing:-2px;
-  margin:12px 0;
-  overflow-wrap:anywhere;
-}
-
-.offer-until {
-  color:#d5e6f3;
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.countdown-divider {
-  height:1px;
-  margin:20px 0 28px;
-  background:linear-gradient(90deg,transparent,#42637a,transparent);
-}
-
-.countdown-heading {
-  color:var(--amber);
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.countdown-target {
-  margin-top:12px;
-  font-size:clamp(19px,3vw,29px);
-  font-weight:900;
-}
-
-.countdown-date {
-  color:var(--muted);
-  font-size:13px;
-  margin-top:7px;
-}
-
-.timer {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-  margin-top:28px;
-}
-
-.timebox {
-  padding:21px 8px;
-  border:1px solid #2c455a;
-  border-radius:8px;
-  background:#050a11;
-}
-
-.timebox strong {
-  display:block;
-  color:var(--cyan);
-  font-family:Consolas,monospace;
-  font-size:clamp(30px,5vw,62px);
-  line-height:1.2;
-  font-variant-numeric:tabular-nums;
-}
-
-.timebox span {
-  display:block;
-  margin-top:9px;
-  color:var(--muted);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
-}
-
-.next-price-box {
-  margin-top:24px;
-  padding:22px;
-  border:1px solid #6b5132;
-  border-radius:9px;
-  background:rgba(255,198,109,.055);
-}
-
-.next-price-label {
-  color:var(--amber);
-  font-size:11px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.next-price {
-  color:var(--amber);
-  font-size:clamp(28px,6vw,50px);
-  font-weight:950;
-  margin-top:8px;
-}
-
-.note {
-  margin-top:26px;
-  padding:21px;
-  border-left:3px solid var(--amber);
-  border-radius:0 8px 8px 0;
-  background:#17140f;
-  color:#d4cbb9;
-  font-size:13px;
-}
-
-.boundary {
-  margin-top:25px;
-  padding:22px;
-  border:1px solid #34556d;
-  border-radius:10px;
-  background:#091521;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.boundary strong {
-  color:var(--cyan);
-}
-
-.architecture-visual {
-  margin:30px 0;
-  padding:24px;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#070f19;
-}
-
-.architecture-visual svg {
-  display:block;
-  width:100%;
-  height:auto;
-}
-
-.path-line {
-  fill:none;
-  stroke:#34536b;
-  stroke-width:2;
-  transition:stroke .25s;
-}
-
-.path-line.active {
-  stroke:var(--green);
-  stroke-width:4;
-  stroke-dasharray:10 9;
-  animation:path-flow 1s linear infinite;
-}
-
-.path-line.failed {
-  stroke:var(--red);
-  stroke-dasharray:5 8;
-}
-
-@keyframes path-flow {
-  to {
-    stroke-dashoffset:-38;
-  }
-}
-
-.architecture-controls,
-.scenario-controls {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:10px;
-  margin:24px 0;
-}
-
-.scenario-btn {
-  padding:13px 16px;
-  border:1px solid var(--line);
-  border-radius:7px;
-  background:#111d2a;
-  color:white;
-  font-size:11px;
-  font-weight:900;
-  cursor:pointer;
-}
-
-.scenario-btn.active {
-  background:var(--cyan);
-  border-color:var(--cyan);
-  color:#04121b;
-}
-
-.diagram {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-  margin-top:30px;
-}
-
-.diagram-panel {
-  padding:25px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--panel);
-  text-align:center;
-}
-
-.flowbox {
-  max-width:310px;
-  margin:12px auto;
-  padding:15px;
-  border:1px solid #35526b;
-  border-radius:7px;
-  background:#121e2d;
-  font-size:12px;
-  font-weight:850;
-}
-
-.flowbox.good {
-  color:var(--green);
-  border-color:var(--green);
-}
-
-.flowbox.bad {
-  color:var(--red);
-  border-color:var(--red);
-}
-
-.arrow {
-  color:var(--muted);
-  font-size:22px;
-}
-
-.pricing-section {
-  background:linear-gradient(180deg,#091624,#05090f);
-}
-
-.current-window {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:20px;
-  margin:30px 0;
-  padding:27px;
-  border:1px solid var(--green);
-  border-radius:12px;
-  background:rgba(87,255,176,.045);
-}
-
-.current-window h3 {
-  color:var(--green);
-}
-
-.current-window p {
-  margin:5px 0;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.current-window strong {
-  color:var(--green);
-  font-size:clamp(28px,5vw,50px);
-}
-
-.quarter-grid {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-  margin-top:30px;
-}
-
-.quarter {
-  padding:26px 15px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#0c1623;
-  text-align:center;
-}
-
-.quarter.active {
-  border-color:var(--green);
-  background:linear-gradient(180deg,#10291f,#0b1520);
-  box-shadow:0 0 28px rgba(87,255,176,.08);
-}
-
-.quarter-name {
-  color:var(--cyan);
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-
-.quarter-price {
-  margin:18px 0;
-  font-size:clamp(27px,3vw,40px);
-  font-weight:950;
-}
-
-.quarter.active .quarter-price {
-  color:var(--green);
-}
-
-.quarter-dates {
-  color:var(--muted);
-  font-size:12px;
-}
-
-.quarter-state {
-  margin-top:18px;
-  color:var(--amber);
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.quarter.active .quarter-state {
-  color:var(--green);
-}
-
-.price-bar {
-  height:6px;
-  margin-top:20px;
-  background:#233244;
-  border-radius:8px;
-  overflow:hidden;
-}
-
-.price-bar span {
-  display:block;
-  height:100%;
-  background:var(--cyan);
-  border-radius:8px;
-}
-
-.quarter.active .price-bar span {
-  background:var(--green);
-}
-
-.table-wrap {
-  margin-top:24px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  overflow-x:auto;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:500px;
-}
-
-th,td {
-  padding:17px 19px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-}
-
-th {
-  background:#122033;
-  color:var(--cyan);
-  font-size:12px;
-  letter-spacing:.5px;
-}
-
-td {
-  color:#d5e2ef;
-  font-size:14px;
-}
-
-tr:last-child td {
-  border-bottom:0;
-}
-
-td:last-child {
-  font-variant-numeric:tabular-nums;
-}
-
-.terminal {
-  padding:25px;
-  border:1px solid #31526b;
-  border-radius:12px;
-  background:#03080d;
-  overflow-x:auto;
-}
-
-.terminal pre {
-  margin:0;
-  color:var(--green);
-  font:12px/1.9 Consolas,"Courier New",monospace;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.resource-card {
-  display:flex;
-  flex-direction:column;
-}
-
-.resource-card .resource-link {
-  margin-top:auto;
-  padding-top:20px;
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.5px;
-}
-
-.resource-icon {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:45px;
-  height:45px;
-  margin-bottom:17px;
-  border:1px solid #35536b;
-  border-radius:8px;
-  background:#0b1927;
-  color:var(--cyan);
-  font-family:Consolas,monospace;
-  font-weight:900;
-}
-
-.evaluation-panel {
-  max-width:900px;
-  margin:35px auto 0;
-  padding:30px;
-  border:1px solid #34556d;
-  border-radius:14px;
-  background:linear-gradient(145deg,#102033,#09121c);
-}
-
-.progress-track {
-  height:7px;
-  margin:20px 0 26px;
-  background:#243448;
-  border-radius:10px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  width:20%;
-  height:100%;
-  background:var(--cyan);
-  transition:width .25s;
-}
-
-.evaluation-step[hidden] {
-  display:none;
-}
-
-.evaluation-step h3 {
-  font-size:24px;
-}
-
-.evaluation-step p,
-.evaluation-step li {
-  color:var(--muted);
-  font-size:14px;
-}
-
-.check-row {
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  margin-top:25px;
-  padding:15px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#07111c;
-  cursor:pointer;
-  font-size:13px;
-}
-
-.check-row input {
-  width:19px;
-  height:19px;
-  flex-shrink:0;
-  accent-color:var(--cyan);
-}
-
-.step-actions {
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-top:25px;
-}
-
-.guide-panel {
-  padding:25px;
-  margin-top:30px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:#0a1420;
-}
-
-.guide-panel label {
-  display:block;
-  margin-bottom:12px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.guide-panel select {
-  width:100%;
-  padding:14px;
-  border:1px solid #35536b;
-  border-radius:7px;
-  background:#050d16;
-  color:var(--text);
-}
-
-.guide-answer {
-  margin-top:20px;
-  padding:20px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#07111b;
-}
-
-.guide-answer p {
-  color:var(--muted);
-  font-size:14px;
-}
-
-.cta {
-  padding:55px 25px;
-  border:1px solid #31516a;
-  border-radius:16px;
-  background:linear-gradient(145deg,#102033,#09111b);
-  text-align:center;
-}
-
-footer {
-  padding:55px 0;
-  border-top:1px solid var(--line);
-  text-align:center;
-}
-
-footer strong {
-  font-size:36px;
-  font-weight:950;
-  letter-spacing:5px;
-}
-
-footer p {
-  color:var(--muted);
-  font-size:12px;
-}
-
-@media(max-width:950px) {
-  .grid,
-  .quarter-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-
-  .diagram {
-    grid-template-columns:1fr;
-  }
-}
-
-@media(max-width:650px) {
-  header {
-    position:relative;
-  }
-
-  nav {
-    min-height:60px;
-    gap:12px;
-  }
-
-  .logo {
-    font-size:21px;
-  }
-
-  .nav-links {
-    flex:1;
-    gap:15px;
-  }
-
-  .nav-links a {
-    font-size:10px;
-  }
-
-  section {
-    padding:48px 0;
-    scroll-margin-top:15px;
-  }
-
-  .hero {
-    padding:50px 0;
-  }
-
-  .grid,
-  .quarter-grid,
-  .status-grid {
-    grid-template-columns:1fr;
-  }
-
-  .countdown-panel,
-  .evaluation-panel {
-    padding:20px 14px;
-  }
-
-  .timer {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:9px;
-  }
-
-  .sound-toggle {
-    width:100%;
-  }
-
-  .architecture-visual {
-    padding:9px;
-  }
-
-  .quarter-price {
-    font-size:37px;
-  }
-
-  .card:hover,
-  .btn:hover {
-    transform:none;
-  }
-
-  .scenario-btn {
-    flex:1 1 125px;
-  }
-
-  .cta {
-    padding:35px 17px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior:auto;
-  }
-
-  *,*::before,*::after {
-    animation:none!important;
-    transition:none!important;
-  }
+:root{
+color-scheme:dark;
+--bg:#05090f;
+--panel:#0b1521;
+--line:#263c50;
+--text:#f1f7ff;
+--muted:#a1b4c8;
+--cyan:#5be1ff;
+--green:#57ffb0;
+--amber:#ffc66d;
+--red:#ff7885
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% 0%,#12304a 0%,transparent 28%),radial-gradient(ellipse at 100% 45%,#09251f 0%,transparent 30%),var(--bg);
+color:var(--text);
+font-family:Inter,"Segoe UI",Arial,sans-serif;
+line-height:1.65
+}
+button,input,select{font:inherit}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+[hidden]{display:none!important}
+.container{width:min(1220px,92%);margin:auto}
+.skip-link{position:absolute;top:-100px;left:15px;padding:12px;background:var(--cyan);color:#04121b;z-index:100}
+.skip-link:focus{top:10px}
+header{position:sticky;top:0;z-index:50;background:rgba(5,9,15,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:24px}
+.logo{color:white;font-size:26px;font-weight:950;letter-spacing:4px;white-space:nowrap}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+section{padding:76px 0;scroll-margin-top:90px}
+.hero{position:relative;overflow:hidden;padding:90px 0 70px;text-align:center}
+.hero::before{
+content:"";position:absolute;inset:0;pointer-events:none;
+background-image:linear-gradient(rgba(91,225,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(91,225,255,.035) 1px,transparent 1px);
+background-size:48px 48px;mask-image:linear-gradient(black,transparent)
+}
+.hero .container{position:relative}
+.eyebrow{display:inline-block;padding:9px 16px;border:1px solid #35546d;border-radius:6px;background:#0b1927;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px}
+h1{margin:25px 0 10px;font-size:clamp(72px,13vw,156px);line-height:1;font-weight:950;letter-spacing:8px;text-shadow:0 0 80px rgba(91,225,255,.17)}
+.hero-name{color:var(--cyan);font-size:clamp(15px,3vw,26px);font-weight:900;letter-spacing:4px}
+.slogan{margin-top:28px;font-size:clamp(25px,4vw,46px);font-weight:950;letter-spacing:1px;line-height:1.3}
+.slogan span{color:var(--green)}
+.lead{max-width:790px;margin:24px auto;color:var(--muted);font-size:16px}
+.section-label{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:3px}
+h2{margin:12px 0 22px;font-size:clamp(29px,4vw,46px);line-height:1.2;letter-spacing:-.7px}
+h3{margin:0 0 12px;line-height:1.4}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+min-height:46px;padding:13px 22px;border:1px solid #35536b;border-radius:7px;
+background:#122237;color:white;font-size:11px;font-weight:900;letter-spacing:.8px;
+text-transform:uppercase;cursor:pointer;text-align:center;transition:transform .2s,border-color .2s
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);text-decoration:none}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#04121b}
+.btn.application{background:var(--green);border-color:var(--green);color:#041b13;box-shadow:0 0 24px rgba(87,255,176,.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.nav-links .apply-link{color:var(--green);font-weight:950}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{padding:25px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#101e2d,#09121c);transition:border-color .2s,transform .2s}
+.card:hover{border-color:#46718b;transform:translateY(-3px)}
+.card-number{color:var(--cyan);font-family:Consolas,monospace;font-size:11px;font-weight:900;letter-spacing:1px}
+.card h3{margin-top:14px;font-size:19px}
+.card p{color:var(--muted);font-size:14px;margin-bottom:0}
+.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:950px;margin:32px auto}
+.status-cell{padding:19px 12px;border:1px solid var(--line);border-radius:8px;background:#0a1420}
+.status-cell strong{display:block;color:var(--cyan);font-size:11px;letter-spacing:1px}
+.status-cell span{display:block;margin-top:7px;font-size:12px;color:var(--muted)}
+.countdown-panel{max-width:950px;margin:38px auto 0;padding:35px;border:1px solid #35617a;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#16344b,transparent 65%),#080f19;box-shadow:0 0 70px rgba(91,225,255,.08)}
+.sound-toggle{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:45px;padding:12px 22px;border:1px solid #326078;border-radius:7px;background:#071723;color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.5px;cursor:pointer}
+.sound-toggle.active{color:var(--green);border-color:var(--green);box-shadow:0 0 20px rgba(87,255,176,.12)}
+.sound-indicator,.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.water-clock-caption{margin:16px 0 28px;color:#8caac0;font-size:10px;font-weight:800;letter-spacing:2px}
+.live-label{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:900;letter-spacing:2px}
+.current-offer{padding:22px 0}
+.current-price{color:var(--green);font-size:clamp(42px,9vw,88px);font-weight:950;line-height:1.25;letter-spacing:-2px;margin:12px 0;overflow-wrap:anywhere}
+.offer-until{color:#d5e6f3;font-size:13px;font-weight:800;letter-spacing:1px}
+.countdown-divider{height:1px;margin:20px 0 28px;background:linear-gradient(90deg,transparent,#42637a,transparent)}
+.countdown-heading{color:var(--amber);font-size:12px;font-weight:900;letter-spacing:2px}
+.countdown-target{margin-top:12px;font-size:clamp(19px,3vw,29px);font-weight:900}
+.countdown-date{color:var(--muted);font-size:13px;margin-top:7px}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.timebox{padding:21px 8px;border:1px solid #2c455a;border-radius:8px;background:#050a11}
+.timebox strong{display:block;color:var(--cyan);font-family:Consolas,monospace;font-size:clamp(30px,5vw,62px);line-height:1.2;font-variant-numeric:tabular-nums}
+.timebox span{display:block;margin-top:9px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:2px}
+.next-price-box{margin-top:24px;padding:22px;border:1px solid #6b5132;border-radius:9px;background:rgba(255,198,109,.055)}
+.next-price-label{color:var(--amber);font-size:11px;font-weight:900;letter-spacing:2px}
+.next-price{color:var(--amber);font-size:clamp(28px,6vw,50px);font-weight:950;margin-top:8px}
+.note{margin-top:26px;padding:21px;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;background:#17140f;color:#d4cbb9;font-size:13px}
+.boundary{margin-top:25px;padding:22px;border:1px solid #34556d;border-radius:10px;background:#091521;color:var(--muted);font-size:13px}
+.boundary strong{color:var(--cyan)}
+.application-panel{max-width:950px;margin:30px auto;padding:32px 22px;border:1px solid var(--green);border-radius:14px;background:linear-gradient(145deg,#102b25,#091521);text-align:center;box-shadow:0 0 35px rgba(87,255,176,.07)}
+.application-panel h3{margin:15px 0;font-size:clamp(22px,4vw,32px);font-weight:950}
+.application-panel p{max-width:740px;margin:12px auto;color:var(--muted);font-size:13px}
+.architecture-visual{margin:30px 0;padding:24px;border:1px solid var(--line);border-radius:15px;background:#070f19}
+.architecture-visual svg{display:block;width:100%;height:auto}
+.path-line{fill:none;stroke:#34536b;stroke-width:2;transition:stroke .25s}
+.path-line.active{stroke:var(--green);stroke-width:4;stroke-dasharray:10 9;animation:path-flow 1s linear infinite}
+.path-line.failed{stroke:var(--red);stroke-dasharray:5 8}
+@keyframes path-flow{to{stroke-dashoffset:-38}}
+.architecture-controls,.scenario-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:24px 0}
+.scenario-btn{padding:13px 16px;border:1px solid var(--line);border-radius:7px;background:#111d2a;color:white;font-size:11px;font-weight:900;cursor:pointer}
+.scenario-btn.active{background:var(--cyan);border-color:var(--cyan);color:#04121b}
+.diagram{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.diagram-panel{padding:25px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:center}
+.flowbox{max-width:310px;margin:12px auto;padding:15px;border:1px solid #35526b;border-radius:7px;background:#121e2d;font-size:12px;font-weight:850}
+.flowbox.good{color:var(--green);border-color:var(--green)}
+.flowbox.bad{color:var(--red);border-color:var(--red)}
+.arrow{color:var(--muted);font-size:22px}
+.pricing-section{background:linear-gradient(180deg,#091624,#05090f)}
+.current-window{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin:30px 0;padding:27px;border:1px solid var(--green);border-radius:12px;background:rgba(87,255,176,.045)}
+.current-window h3{color:var(--green)}
+.current-window p{margin:5px 0;color:var(--muted);font-size:13px}
+.current-window strong{color:var(--green);font-size:clamp(28px,5vw,50px)}
+.quarter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.quarter{padding:26px 15px;border:1px solid var(--line);border-radius:11px;background:#0c1623;text-align:center}
+.quarter.active{border-color:var(--green);background:linear-gradient(180deg,#10291f,#0b1520);box-shadow:0 0 28px rgba(87,255,176,.08)}
+.quarter-name{color:var(--cyan);font-size:13px;font-weight:900;letter-spacing:2px}
+.quarter-price{margin:18px 0;font-size:clamp(27px,3vw,40px);font-weight:950}
+.quarter.active .quarter-price{color:var(--green)}
+.quarter-dates{color:var(--muted);font-size:12px}
+.quarter-state{margin-top:18px;color:var(--amber);font-size:10px;font-weight:900;letter-spacing:1px}
+.quarter.active .quarter-state{color:var(--green)}
+.price-bar{height:6px;margin-top:20px;background:#233244;border-radius:8px;overflow:hidden}
+.price-bar span{display:block;height:100%;background:var(--cyan);border-radius:8px}
+.quarter.active .price-bar span{background:var(--green)}
+.table-wrap{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:17px 19px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#122033;color:var(--cyan);font-size:12px;letter-spacing:.5px}
+td{color:#d5e2ef;font-size:14px}
+tr:last-child td{border-bottom:0}
+td:last-child{font-variant-numeric:tabular-nums}
+.terminal{padding:25px;border:1px solid #31526b;border-radius:12px;background:#03080d;overflow-x:auto}
+.terminal pre{margin:0;color:var(--green);font:12px/1.9 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.resource-card{display:flex;flex-direction:column}
+.resource-link{margin-top:auto;padding-top:20px;font-size:12px;font-weight:900;letter-spacing:.5px}
+.resource-icon{display:flex;align-items:center;justify-content:center;width:45px;height:45px;margin-bottom:17px;border:1px solid #35536b;border-radius:8px;background:#0b1927;color:var(--cyan);font-family:Consolas,monospace;font-weight:900}
+.evaluation-panel{max-width:900px;margin:35px auto 0;padding:30px;border:1px solid #34556d;border-radius:14px;background:linear-gradient(145deg,#102033,#09121c)}
+.progress-track{height:7px;margin:20px 0 26px;background:#243448;border-radius:10px;overflow:hidden}
+.progress-fill{width:20%;height:100%;background:var(--cyan);transition:width .25s}
+.evaluation-step h3{font-size:24px}
+.evaluation-step p,.evaluation-step li{color:var(--muted);font-size:14px}
+.check-row{display:flex;align-items:flex-start;gap:12px;margin-top:25px;padding:15px;border:1px solid var(--line);border-radius:8px;background:#07111c;cursor:pointer;font-size:13px}
+.check-row input{width:19px;height:19px;flex-shrink:0;accent-color:var(--cyan)}
+.step-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:25px}
+.guide-panel{padding:25px;margin-top:30px;border:1px solid var(--line);border-radius:12px;background:#0a1420}
+.guide-panel label{display:block;margin-bottom:12px;color:var(--muted);font-size:13px}
+.guide-panel select{width:100%;padding:14px;border:1px solid #35536b;border-radius:7px;background:#050d16;color:var(--text)}
+.guide-answer{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:8px;background:#07111b}
+.guide-answer p{color:var(--muted);font-size:14px}
+.cta{padding:55px 25px;border:1px solid #31516a;border-radius:16px;background:linear-gradient(145deg,#102033,#09111b);text-align:center}
+footer{padding:55px 0;border-top:1px solid var(--line);text-align:center}
+footer strong{font-size:36px;font-weight:950;letter-spacing:5px}
+footer p{color:var(--muted);font-size:12px}
+@media(max-width:950px){
+.grid,.quarter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.diagram{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+header{position:relative}
+nav{min-height:60px;gap:12px}
+.logo{font-size:21px}
+.nav-links{flex:1;gap:15px}
+.nav-links a{font-size:10px}
+section{padding:48px 0;scroll-margin-top:15px}
+.hero{padding:50px 0}
+.grid,.quarter-grid,.status-grid{grid-template-columns:1fr}
+.countdown-panel,.evaluation-panel,.application-panel{padding:20px 14px}
+.timer{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sound-toggle,.btn.application{width:100%}
+.architecture-visual{padding:9px}
+.quarter-price{font-size:37px}
+.card:hover,.btn:hover{transform:none}
+.scenario-btn{flex:1 1 125px}
+.cta{padding:35px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
-
 <body>
 
 <!--
-VRP ENTERPRISE ENGINEERING PORTAL V2
-
-FILE:
-vrp-countdown/final-public-window.html
-
-COMMERCIAL SCHEDULE:
-EUR 25,000 through March 31, 2027.
-Q2 2027: EUR 50,000.
-Q3 2027: EUR 75,000.
-Q4 2027: EUR 100,000.
-
-All milestones use UTC.
-
-No external JavaScript libraries.
-No external audio services.
-No application data collection by this page.
-No protected runtime integration.
-
-Public conceptual models are not live evidence.
+VRP ENTERPRISE ENGINEERING PORTAL V2.1
+Public conceptual architecture.
+Protected runtime is not integrated into this page.
+Official external application: https://tally.so/r/ZjQLN0
+No embedded Tally scripts.
+No automatic application submission.
+Published commercial schedule uses UTC.
 -->
 
-<a class="skip-link" href="#architecture">
-  Skip to technical content
-</a>
+<a class="skip-link" href="#architecture">Skip to technical content</a>
 
 <header>
-  <div class="container">
-    <nav aria-label="Main navigation">
-
-      <a class="logo" href="#top">
-        VRP<span>.</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#architecture">Architecture</a>
-        <a href="#validation">Evidence</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#enterprise">Enterprise</a>
-        <a href="#resources">Resources</a>
-        <a href="#evaluation">Evaluation</a>
-      </div>
-
-    </nav>
-  </div>
+<div class="container">
+<nav aria-label="Main navigation">
+<a class="logo" href="#top">VRP<span>.</span></a>
+<div class="nav-links">
+<a class="apply-link" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">Apply ↗</a>
+<a href="#architecture">Architecture</a>
+<a href="#validation">Evidence</a>
+<a href="#pricing">Pricing</a>
+<a href="#enterprise">Enterprise</a>
+<a href="#resources">Resources</a>
+<a href="#evaluation">Evaluation</a>
+</div>
+</nav>
+</div>
 </header>
 
 <main>
 
 <section class="hero" id="top">
-  <div class="container">
+<div class="container">
+<div class="eyebrow">ENTERPRISE ENGINEERING PORTAL</div>
+<h1>VRP</h1>
+<div class="hero-name">VEIL ROUTING PROTOCOL</div>
+<div class="slogan">SESSION ≠ TRANSPORT<br><span>CONTINUITY FIRST.</span></div>
 
-    <div class="eyebrow">
-      ENTERPRISE ENGINEERING PORTAL
-    </div>
+<p class="lead">
+A continuity-first networking architecture built around the separation of logical session identity from replaceable transport paths.
+</p>
+<p class="lead">
+Explicit authority. Controlled recovery. Replay containment. Canonical state integrity. Evidence-oriented engineering.
+</p>
 
-    <h1>VRP</h1>
+<div class="buttons">
+<a class="btn application" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">REQUEST PRIVATE EVALUATION ↗</a>
+<a class="btn primary" href="#resources">REVIEW TECHNICAL DOCUMENTATION</a>
+<a class="btn" href="#evaluation">ENGINEERING EVALUATION</a>
+<a class="btn" href="network-impact-demo.html">NETWORK IMPACT DEMO</a>
+</div>
 
-    <div class="hero-name">
-      VEIL ROUTING PROTOCOL
-    </div>
+<p class="muted small">
+External application form · Selective admission · Defined engineering scope
+</p>
 
-    <div class="slogan">
-      SESSION ≠ TRANSPORT
-      <br>
-      <span>CONTINUITY FIRST.</span>
-    </div>
+<div class="status-grid">
+<div class="status-cell">
+<strong>PUBLIC VALIDATION</strong>
+<span>Specifications and reviewable evidence</span>
+</div>
+<div class="status-cell">
+<strong>SELECTIVE ACCESS</strong>
+<span>Evaluation by defined scope and agreement</span>
+</div>
+<div class="status-cell">
+<strong>PROTECTED RUNTIME</strong>
+<span>No protected implementation disclosure</span>
+</div>
+</div>
 
-    <p class="lead">
-      A continuity-first networking architecture
-      built around the separation of logical session
-      identity from replaceable transport paths.
-    </p>
+<div class="countdown-panel" id="countdown">
 
-    <p class="lead">
-      Explicit authority. Controlled recovery.
-      Replay containment. Canonical state integrity.
-      Evidence-oriented engineering.
-    </p>
+<button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false">
+<span class="sound-indicator" aria-hidden="true"></span>
+<span id="sound-label">ENABLE WATER CLOCK</span>
+</button>
 
-    <div class="buttons">
+<p class="water-clock-caption">EVERY SECOND PASSES. THE PRICE DOES NOT WAIT.</p>
 
-      <a class="btn primary" href="#resources">
-        REVIEW TECHNICAL DOCUMENTATION
-      </a>
+<div class="live-label">
+<span class="live-dot" aria-hidden="true"></span>
+<span id="offer-status">PUBLISHED PILOT SCHEDULE</span>
+</div>
 
-      <a class="btn" href="#evaluation">
-        ENGINEERING EVALUATION
-      </a>
+<div class="current-offer">
+<div class="small muted">LIMITED-SCOPE PILOT ENTRY PRICE</div>
+<div class="current-price" id="current-price">—</div>
+<div class="offer-until" id="current-period">LOADING PUBLISHED SCHEDULE</div>
+</div>
 
-      <a class="btn" href="network-impact-demo.html">
-        NETWORK IMPACT DEMO
-      </a>
+<div class="countdown-divider"></div>
+<div class="countdown-heading" id="milestone-heading">NEXT COMMERCIAL MILESTONE</div>
+<div class="countdown-target" id="countdown-target">—</div>
+<div class="countdown-date" id="countdown-date">—</div>
 
-    </div>
+<div class="timer" role="timer" aria-label="Time until the next pricing milestone">
+<div class="timebox"><strong id="days">000</strong><span>DAYS</span></div>
+<div class="timebox"><strong id="hours">00</strong><span>HOURS</span></div>
+<div class="timebox"><strong id="minutes">00</strong><span>MINUTES</span></div>
+<div class="timebox"><strong id="seconds">00</strong><span>SECONDS</span></div>
+</div>
 
-    <div class="status-grid">
+<div class="next-price-box">
+<div class="next-price-label" id="next-price-heading">NEXT QUARTERLY PILOT PRICE</div>
+<div class="next-price" id="next-price">—</div>
+<p class="muted small" id="next-price-note">Published commercial schedule.</p>
+</div>
 
-      <div class="status-cell">
-        <strong>PUBLIC VALIDATION</strong>
-        <span>
-          Specifications and reviewable evidence
-        </span>
-      </div>
+<p class="muted small">
+Countdown calculated from the browser clock using UTC milestones. Audio is optional and starts only after user interaction. The schedule does not constitute a binding quotation or guarantee pilot admission.
+</p>
 
-      <div class="status-cell">
-        <strong>SELECTIVE ACCESS</strong>
-        <span>
-          Evaluation by defined scope and agreement
-        </span>
-      </div>
+<noscript>
+<p class="note">JavaScript is disabled. Refer to the published quarterly pricing table below. Live countdown and audio are unavailable. The official application remains accessible.</p>
+</noscript>
 
-      <div class="status-cell">
-        <strong>PROTECTED RUNTIME</strong>
-        <span>
-          No protected implementation disclosure
-        </span>
-      </div>
+</div>
 
-    </div>
+<div class="application-panel" id="official-application">
+<div class="section-label">OFFICIAL ENGINEERING APPLICATION</div>
+<h3>Request Private Engineering Evaluation</h3>
+<p>
+For CTOs, security architects, infrastructure operators, research teams and organizations considering a controlled VRP assessment.
+</p>
+<div class="buttons">
+<a class="btn application" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">OPEN OFFICIAL APPLICATION ↗</a>
+<a class="btn" href="#evaluation">REVIEW QUALIFICATION REQUIREMENTS</a>
+</div>
+<p>
+External application hosted by Tally. Submission does not guarantee admission, reserve capacity, lock pricing or grant access to the protected runtime.
+</p>
+<p>
+Submit non-sensitive information only. Do not include credentials, private keys, classified information, confidential network configurations or protected implementation details.
+</p>
+</div>
 
-    <div class="countdown-panel" id="countdown">
-
-      <button
-        type="button"
-        id="sound-toggle"
-        class="sound-toggle"
-        aria-pressed="false">
-
-        <span
-          class="sound-indicator"
-          aria-hidden="true">
-        </span>
-
-        <span id="sound-label">
-          ENABLE WATER CLOCK
-        </span>
-
-      </button>
-
-      <p class="water-clock-caption">
-        EVERY SECOND PASSES. THE PRICE DOES NOT WAIT.
-      </p>
-
-      <div class="live-label">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="offer-status">
-          PUBLISHED PILOT SCHEDULE
-        </span>
-      </div>
-
-      <div class="current-offer">
-
-        <div class="small muted">
-          LIMITED-SCOPE PILOT ENTRY PRICE
-        </div>
-
-        <div class="current-price" id="current-price">
-          —
-        </div>
-
-        <div class="offer-until" id="current-period">
-          LOADING PUBLISHED SCHEDULE
-        </div>
-
-      </div>
-
-      <div class="countdown-divider"></div>
-
-      <div class="countdown-heading" id="milestone-heading">
-        NEXT COMMERCIAL MILESTONE
-      </div>
-
-      <div class="countdown-target" id="countdown-target">
-        —
-      </div>
-
-      <div class="countdown-date" id="countdown-date">
-        —
-      </div>
-
-      <div
-        class="timer"
-        role="timer"
-        aria-label="Time until the next pricing milestone">
-
-        <div class="timebox">
-          <strong id="days">000</strong>
-          <span>DAYS</span>
-        </div>
-
-        <div class="timebox">
-          <strong id="hours">00</strong>
-          <span>HOURS</span>
-        </div>
-
-        <div class="timebox">
-          <strong id="minutes">00</strong>
-          <span>MINUTES</span>
-        </div>
-
-        <div class="timebox">
-          <strong id="seconds">00</strong>
-          <span>SECONDS</span>
-        </div>
-
-      </div>
-
-      <div class="next-price-box">
-
-        <div class="next-price-label" id="next-price-heading">
-          NEXT QUARTERLY PILOT PRICE
-        </div>
-
-        <div class="next-price" id="next-price">
-          —
-        </div>
-
-        <p class="muted small" id="next-price-note">
-          Published commercial schedule.
-        </p>
-
-      </div>
-
-      <p class="muted small">
-        Countdown calculated from the browser clock
-        using UTC milestones. Audio is optional and
-        starts only after user interaction.
-        The schedule does not constitute a binding
-        quotation or guarantee pilot admission.
-      </p>
-
-      <noscript>
-        <p class="note">
-          JavaScript is disabled. Refer to the published
-          quarterly pricing table below.
-          Live countdown and audio are unavailable.
-        </p>
-      </noscript>
-
-    </div>
-
-    <div class="buttons">
-      <a class="btn primary" href="#pricing">
-        VIEW 2027 PRICING
-      </a>
-      <a class="btn" href="#validation">
-        EXPLORE VALIDATION
-      </a>
-    </div>
-
-  </div>
+<div class="buttons">
+<a class="btn primary" href="#pricing">VIEW 2027 PRICING</a>
+<a class="btn" href="#validation">EXPLORE VALIDATION</a>
+</div>
+</div>
 </section>
 
 <section id="architecture">
-  <div class="container">
+<div class="container">
+<div class="section-label">01 / ARCHITECTURAL FOUNDATION</div>
+<h2>Identity beyond connectivity.</h2>
+<p class="muted">
+Transport availability and logical session identity are different engineering concerns. VRP is designed around that distinction.
+</p>
 
-    <div class="section-label">
-      01 / ARCHITECTURAL FOUNDATION
-    </div>
+<div class="architecture-visual">
+<div class="section-label">INTERACTIVE PUBLIC CONCEPT</div>
 
-    <h2>Identity beyond connectivity.</h2>
+<svg viewBox="0 0 760 340" role="img" aria-label="Conceptual illustration of logical session identity and replaceable transport paths" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="session-glow">
+<stop offset="0%" stop-color="#184339"/>
+<stop offset="100%" stop-color="#0b1823"/>
+</radialGradient>
+</defs>
 
-    <p class="muted">
-      Transport availability and logical session identity
-      are different engineering concerns.
-      VRP is designed around that distinction.
-    </p>
+<path id="path-a" class="path-line active" d="M145 70 L305 170"/>
+<path id="path-b" class="path-line" d="M145 170 L305 170"/>
+<path id="path-c" class="path-line" d="M145 270 L305 170"/>
+<path id="path-d" class="path-line active" d="M455 170 L615 70"/>
+<path id="path-e" class="path-line" d="M455 170 L615 170"/>
+<path id="path-f" class="path-line" d="M455 170 L615 270"/>
 
-    <div class="architecture-visual">
+<g fill="#0c1a28" stroke="#5be1ff" stroke-width="1.5">
+<rect x="35" y="46" width="110" height="48" rx="8"/>
+<rect x="35" y="146" width="110" height="48" rx="8"/>
+<rect x="35" y="246" width="110" height="48" rx="8"/>
+<rect x="615" y="46" width="110" height="48" rx="8"/>
+<rect x="615" y="146" width="110" height="48" rx="8"/>
+<rect x="615" y="246" width="110" height="48" rx="8"/>
+</g>
 
-      <div class="section-label">
-        INTERACTIVE PUBLIC CONCEPT
-      </div>
+<circle cx="380" cy="170" r="87" fill="none" stroke="#34536b" stroke-dasharray="5 6"/>
+<circle id="session-circle" cx="380" cy="170" r="75" fill="url(#session-glow)" stroke="#57ffb0" stroke-width="2"/>
 
-      <svg
-        viewBox="0 0 760 340"
-        role="img"
-        aria-label="Conceptual illustration of logical session identity and replaceable transport paths"
-        xmlns="http://www.w3.org/2000/svg">
+<g font-family="Arial,sans-serif" font-weight="bold" font-size="13" fill="#d0e7f6" text-anchor="middle">
+<text x="90" y="75">PATH A</text>
+<text x="90" y="175">PATH B</text>
+<text x="90" y="275">PATH C</text>
+<text x="670" y="75">PATH D</text>
+<text x="670" y="175">PATH E</text>
+<text x="670" y="275">PATH F</text>
+<text x="380" y="155" fill="#57ffb0" font-size="17">LOGICAL</text>
+<text x="380" y="177" fill="#57ffb0" font-size="17">SESSION</text>
+<text x="380" y="200" font-size="11">IDENTITY</text>
+<text x="380" y="325" fill="#9db0c4" font-size="12">SESSION ≠ TRANSPORT</text>
+</g>
+</svg>
 
-        <defs>
-          <radialGradient id="session-glow">
-            <stop offset="0%" stop-color="#184339"/>
-            <stop offset="100%" stop-color="#0b1823"/>
-          </radialGradient>
-        </defs>
+<div class="architecture-controls">
+<button type="button" class="scenario-btn active" data-architecture="normal" aria-pressed="true">NORMAL PATH</button>
+<button type="button" class="scenario-btn" data-architecture="migration" aria-pressed="false">PATH MIGRATION</button>
+<button type="button" class="scenario-btn" data-architecture="blackout" aria-pressed="false">BLACKOUT</button>
+<button type="button" class="scenario-btn" data-architecture="recovery" aria-pressed="false">RECOVERY</button>
+</div>
 
-        <path
-          id="path-a"
-          class="path-line active"
-          d="M145 70 L305 170"/>
+<p id="architecture-status" class="muted small" style="text-align:center" aria-live="polite">
+Conceptual model: transport paths available. Logical identity is represented separately.
+</p>
+<p class="muted small" style="text-align:center">
+Public illustration only. Not an implementation diagram or live telemetry.
+</p>
+</div>
 
-        <path
-          id="path-b"
-          class="path-line"
-          d="M145 170 L305 170"/>
+<div class="diagram">
+<div class="diagram-panel">
+<h3>Transport-Coupled Architecture</h3>
+<div class="flowbox">CLIENT</div>
+<div class="arrow">↓</div>
+<div class="flowbox">TRANSPORT</div>
+<div class="arrow">↓</div>
+<div class="flowbox bad">NETWORK FAILURE</div>
+<div class="arrow">↓</div>
+<div class="flowbox bad">SESSION MAY REQUIRE RECONNECTION</div>
+</div>
 
-        <path
-          id="path-c"
-          class="path-line"
-          d="M145 270 L305 170"/>
+<div class="diagram-panel">
+<h3>VRP Continuity Architecture</h3>
+<div class="flowbox">CLIENT</div>
+<div class="arrow">↓</div>
+<div class="flowbox good">LOGICAL SESSION</div>
+<div class="arrow">↓</div>
+<div class="flowbox">REPLACEABLE TRANSPORT</div>
+<div class="arrow">↓</div>
+<div class="flowbox good">CONTROLLED RECOVERY</div>
+<div class="arrow">↓</div>
+<div class="flowbox good">IDENTITY PRESERVATION TARGET</div>
+</div>
+</div>
 
-        <path
-          id="path-d"
-          class="path-line active"
-          d="M455 170 L615 70"/>
+<div class="grid">
+<div class="card"><div class="card-number">01 / IDENTITY</div><h3>Session Independence</h3><p>Logical session identity is not defined by a single network connection.</p></div>
+<div class="card"><div class="card-number">02 / TRANSPORT</div><h3>Controlled Migration</h3><p>Transport replacement is governed by explicit admission and recovery requirements.</p></div>
+<div class="card"><div class="card-number">03 / AUTHORITY</div><h3>Monotonic Authority</h3><p>Authority transitions must reject stale operations and prohibited rollback.</p></div>
+<div class="card"><div class="card-number">04 / SECURITY</div><h3>Replay Containment</h3><p>Replayed operations must not produce unauthorized canonical state changes.</p></div>
+<div class="card"><div class="card-number">05 / INTEGRITY</div><h3>Canonical State</h3><p>Rejected inputs must not silently rewrite authoritative session state.</p></div>
+<div class="card"><div class="card-number">06 / EVIDENCE</div><h3>Reproducible Validation</h3><p>Engineering conclusions require bounded scenarios, measurements and reviewable records.</p></div>
+</div>
 
-        <path
-          id="path-e"
-          class="path-line"
-          d="M455 170 L615 170"/>
-
-        <path
-          id="path-f"
-          class="path-line"
-          d="M455 170 L615 270"/>
-
-        <g
-          fill="#0c1a28"
-          stroke="#5be1ff"
-          stroke-width="1.5">
-
-          <rect x="35" y="46" width="110" height="48" rx="8"/>
-          <rect x="35" y="146" width="110" height="48" rx="8"/>
-          <rect x="35" y="246" width="110" height="48" rx="8"/>
-
-          <rect x="615" y="46" width="110" height="48" rx="8"/>
-          <rect x="615" y="146" width="110" height="48" rx="8"/>
-          <rect x="615" y="246" width="110" height="48" rx="8"/>
-
-        </g>
-
-        <circle
-          cx="380"
-          cy="170"
-          r="87"
-          fill="none"
-          stroke="#34536b"
-          stroke-dasharray="5 6"/>
-
-        <circle
-          id="session-circle"
-          cx="380"
-          cy="170"
-          r="75"
-          fill="url(#session-glow)"
-          stroke="#57ffb0"
-          stroke-width="2"/>
-
-        <g
-          font-family="Arial,sans-serif"
-          font-weight="bold"
-          font-size="13"
-          fill="#d0e7f6"
-          text-anchor="middle">
-
-          <text x="90" y="75">PATH A</text>
-          <text x="90" y="175">PATH B</text>
-          <text x="90" y="275">PATH C</text>
-
-          <text x="670" y="75">PATH D</text>
-          <text x="670" y="175">PATH E</text>
-          <text x="670" y="275">PATH F</text>
-
-          <text
-            x="380"
-            y="155"
-            fill="#57ffb0"
-            font-size="17">
-            LOGICAL
-          </text>
-
-          <text
-            x="380"
-            y="177"
-            fill="#57ffb0"
-            font-size="17">
-            SESSION
-          </text>
-
-          <text x="380" y="200" font-size="11">
-            IDENTITY
-          </text>
-
-          <text
-            x="380"
-            y="325"
-            fill="#9db0c4"
-            font-size="12">
-            SESSION ≠ TRANSPORT
-          </text>
-
-        </g>
-
-      </svg>
-
-      <div class="architecture-controls">
-
-        <button
-          type="button"
-          class="scenario-btn active"
-          data-architecture="normal"
-          aria-pressed="true">
-          NORMAL PATH
-        </button>
-
-        <button
-          type="button"
-          class="scenario-btn"
-          data-architecture="migration"
-          aria-pressed="false">
-          PATH MIGRATION
-        </button>
-
-        <button
-          type="button"
-          class="scenario-btn"
-          data-architecture="blackout"
-          aria-pressed="false">
-          BLACKOUT
-        </button>
-
-        <button
-          type="button"
-          class="scenario-btn"
-          data-architecture="recovery"
-          aria-pressed="false">
-          RECOVERY
-        </button>
-
-      </div>
-
-      <p
-        id="architecture-status"
-        class="muted small"
-        style="text-align:center"
-        aria-live="polite">
-        Conceptual model: transport paths available.
-        Logical identity is represented separately.
-      </p>
-
-      <p
-        class="muted small"
-        style="text-align:center">
-        Public illustration only.
-        Not an implementation diagram or live telemetry.
-      </p>
-
-    </div>
-
-    <div class="diagram">
-
-      <div class="diagram-panel">
-
-        <h3>Transport-Coupled Architecture</h3>
-
-        <div class="flowbox">CLIENT</div>
-        <div class="arrow">↓</div>
-        <div class="flowbox">TRANSPORT</div>
-        <div class="arrow">↓</div>
-        <div class="flowbox bad">NETWORK FAILURE</div>
-        <div class="arrow">↓</div>
-
-        <div class="flowbox bad">
-          SESSION MAY REQUIRE RECONNECTION
-        </div>
-
-      </div>
-
-      <div class="diagram-panel">
-
-        <h3>VRP Continuity Architecture</h3>
-
-        <div class="flowbox">CLIENT</div>
-        <div class="arrow">↓</div>
-        <div class="flowbox good">LOGICAL SESSION</div>
-        <div class="arrow">↓</div>
-        <div class="flowbox">REPLACEABLE TRANSPORT</div>
-        <div class="arrow">↓</div>
-        <div class="flowbox good">CONTROLLED RECOVERY</div>
-        <div class="arrow">↓</div>
-
-        <div class="flowbox good">
-          IDENTITY PRESERVATION TARGET
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="card-number">01 / IDENTITY</div>
-        <h3>Session Independence</h3>
-        <p>
-          Logical session identity is not defined
-          by a single network connection.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">02 / TRANSPORT</div>
-        <h3>Controlled Migration</h3>
-        <p>
-          Transport replacement is governed by
-          explicit admission and recovery requirements.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">03 / AUTHORITY</div>
-        <h3>Monotonic Authority</h3>
-        <p>
-          Authority transitions must reject stale
-          operations and prohibited rollback.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">04 / SECURITY</div>
-        <h3>Replay Containment</h3>
-        <p>
-          Replayed operations must not produce
-          unauthorized canonical state changes.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">05 / INTEGRITY</div>
-        <h3>Canonical State</h3>
-        <p>
-          Rejected inputs must not silently rewrite
-          authoritative session state.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">06 / EVIDENCE</div>
-        <h3>Reproducible Validation</h3>
-        <p>
-          Engineering conclusions require bounded
-          scenarios, measurements and reviewable records.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="boundary">
-      <strong>CONTINUITY EVIDENCE BOUNDARY</strong>
-
-      <p>
-        A recovered socket, restored connection or
-        resumed application traffic is not sufficient
-        evidence of preserved logical session identity.
-        Identity continuity requires its own
-        qualification criteria and observations.
-      </p>
-    </div>
-
-  </div>
+<div class="boundary">
+<strong>CONTINUITY EVIDENCE BOUNDARY</strong>
+<p>A recovered socket, restored connection or resumed application traffic is not sufficient evidence of preserved logical session identity. Identity continuity requires its own qualification criteria and observations.</p>
+</div>
+</div>
 </section>
 
 <section id="validation">
-  <div class="container">
+<div class="container">
+<div class="section-label">02 / ENGINEERING VALIDATION</div>
+<h2>Evidence over assumptions.</h2>
+<p class="muted">Public validation resources provide a starting point for technical review. Conclusions must remain within the scope of the corresponding evidence and runtime version.</p>
 
-    <div class="section-label">
-      02 / ENGINEERING VALIDATION
-    </div>
+<div class="grid">
+<div class="card"><div class="card-number">EVIDENCE / 01</div><h3>Continuity</h3><p>Session identity, migration and recovery under defined network conditions.</p></div>
+<div class="card"><div class="card-number">EVIDENCE / 02</div><h3>Security</h3><p>Replay rejection, authority integrity, canonical state and fail-closed requirements.</p></div>
+<div class="card"><div class="card-number">EVIDENCE / 03</div><h3>Verification</h3><p>Reviewable scenarios, acceptance criteria, evidence provenance and explicit limitations.</p></div>
+</div>
 
-    <h2>Evidence over assumptions.</h2>
+<h3 style="margin-top:42px">Explore expected architectural behavior</h3>
+<div class="scenario-controls">
+<button type="button" class="scenario-btn active" data-scenario="failure" aria-pressed="true">NETWORK FAILURE</button>
+<button type="button" class="scenario-btn" data-scenario="migration" aria-pressed="false">PATH MIGRATION</button>
+<button type="button" class="scenario-btn" data-scenario="replay" aria-pressed="false">REPLAY ATTEMPT</button>
+<button type="button" class="scenario-btn" data-scenario="blackout" aria-pressed="false">BLACKOUT RECOVERY</button>
+<button type="button" class="scenario-btn" data-scenario="authority" aria-pressed="false">AUTHORITY CONFLICT</button>
+</div>
 
-    <p class="muted">
-      Public validation resources provide a starting
-      point for technical review. Conclusions must
-      remain within the scope of the corresponding
-      evidence and runtime version.
-    </p>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="card-number">EVIDENCE / 01</div>
-        <h3>Continuity</h3>
-        <p>
-          Session identity, migration and recovery
-          under defined network conditions.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">EVIDENCE / 02</div>
-        <h3>Security</h3>
-        <p>
-          Replay rejection, authority integrity,
-          canonical state and fail-closed requirements.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">EVIDENCE / 03</div>
-        <h3>Verification</h3>
-        <p>
-          Reviewable scenarios, acceptance criteria,
-          evidence provenance and explicit limitations.
-        </p>
-      </div>
-
-    </div>
-
-    <h3 style="margin-top:42px">
-      Explore expected architectural behavior
-    </h3>
-
-    <div class="scenario-controls">
-
-      <button
-        type="button"
-        class="scenario-btn active"
-        data-scenario="failure"
-        aria-pressed="true">
-        NETWORK FAILURE
-      </button>
-
-      <button
-        type="button"
-        class="scenario-btn"
-        data-scenario="migration"
-        aria-pressed="false">
-        PATH MIGRATION
-      </button>
-
-      <button
-        type="button"
-        class="scenario-btn"
-        data-scenario="replay"
-        aria-pressed="false">
-        REPLAY ATTEMPT
-      </button>
-
-      <button
-        type="button"
-        class="scenario-btn"
-        data-scenario="blackout"
-        aria-pressed="false">
-        BLACKOUT RECOVERY
-      </button>
-
-      <button
-        type="button"
-        class="scenario-btn"
-        data-scenario="authority"
-        aria-pressed="false">
-        AUTHORITY CONFLICT
-      </button>
-
-    </div>
-
-    <div class="terminal">
-
-      <div
-        class="section-label"
-        style="margin-bottom:18px">
-        CONCEPTUAL MODEL · NOT LIVE TELEMETRY
-      </div>
-
-      <pre id="terminal" aria-live="polite">MODEL..................PUBLIC ILLUSTRATION
+<div class="terminal">
+<div class="section-label" style="margin-bottom:18px">CONCEPTUAL MODEL · NOT LIVE TELEMETRY</div>
+<pre id="terminal" aria-live="polite">MODEL..................PUBLIC ILLUSTRATION
 SCENARIO...............NETWORK FAILURE
 TRANSPORT..............FAILED
 RECOVERY...............REQUESTED
 IDENTITY TARGET........PRESERVATION
 RUNTIME VERDICT........NOT MEASURED</pre>
+</div>
 
-    </div>
+<p class="muted" id="scenario-description" aria-live="polite">Transport failure is modeled as a recovery event rather than automatic logical session termination.</p>
 
-    <p
-      class="muted"
-      id="scenario-description"
-      aria-live="polite">
-      Transport failure is modeled as a recovery event
-      rather than automatic logical session termination.
-    </p>
+<div class="note">
+<strong>EVIDENCE BOUNDARY:</strong>
+These scenarios are predefined public illustrations, not executed runtime tests. Actual qualification requires reproducible execution, known runtime identity, measurements and reviewable verdicts.
+</div>
 
-    <div class="note">
-      <strong>EVIDENCE BOUNDARY:</strong>
-      These scenarios are predefined public illustrations,
-      not executed runtime tests. Actual qualification
-      requires reproducible execution, known runtime
-      identity, measurements and reviewable verdicts.
-    </div>
-
-    <div class="buttons">
-
-      <a class="btn primary"
-         href="https://github.com/Endless33/vrp-validation-kit"
-         target="_blank"
-         rel="noopener noreferrer">
-        EXTERNAL VALIDATION KIT
-      </a>
-
-      <a class="btn"
-         href="network-impact-demo.html">
-        INTERACTIVE NETWORK LAB
-      </a>
-
-    </div>
-
-  </div>
+<div class="buttons">
+<a class="btn primary" href="https://github.com/Endless33/vrp-validation-kit" target="_blank" rel="noopener noreferrer">EXTERNAL VALIDATION KIT</a>
+<a class="btn" href="network-impact-demo.html">INTERACTIVE NETWORK LAB</a>
+</div>
+</div>
 </section>
 
 <section class="pricing-section" id="pricing">
-  <div class="container">
+<div class="container">
+<div class="section-label">03 / COMMERCIAL PRICING</div>
+<h2>Four quarters. Four price levels.</h2>
+<p class="muted">The published 2027 limited-scope pilot entry schedule starts at €25,000 and increases by €25,000 at each scheduled quarterly milestone.</p>
 
-    <div class="section-label">
-      03 / COMMERCIAL PRICING
-    </div>
+<div class="current-window">
+<div>
+<h3 id="window-heading">Published Pilot Schedule</h3>
+<p id="window-period">2027 commercial windows</p>
+<p id="window-next">See schedule below.</p>
+</div>
+<strong id="window-price">—</strong>
+</div>
 
-    <h2>Four quarters. Four price levels.</h2>
+<div class="quarter-grid">
+<div class="quarter" data-quarter="2027-Q1">
+<div class="quarter-name">Q1 2027</div>
+<div class="quarter-price">€25,000</div>
+<div class="quarter-dates">THROUGH MAR 31</div>
+<div class="quarter-state">PUBLISHED WINDOW</div>
+<div class="price-bar"><span style="width:25%"></span></div>
+</div>
+<div class="quarter" data-quarter="2027-Q2">
+<div class="quarter-name">Q2 2027</div>
+<div class="quarter-price">€50,000</div>
+<div class="quarter-dates">APR 01 — JUN 30</div>
+<div class="quarter-state">+€25,000</div>
+<div class="price-bar"><span style="width:50%"></span></div>
+</div>
+<div class="quarter" data-quarter="2027-Q3">
+<div class="quarter-name">Q3 2027</div>
+<div class="quarter-price">€75,000</div>
+<div class="quarter-dates">JUL 01 — SEP 30</div>
+<div class="quarter-state">+€25,000</div>
+<div class="price-bar"><span style="width:75%"></span></div>
+</div>
+<div class="quarter" data-quarter="2027-Q4">
+<div class="quarter-name">Q4 2027</div>
+<div class="quarter-price">€100,000</div>
+<div class="quarter-dates">OCT 01 — DEC 31</div>
+<div class="quarter-state">+€25,000</div>
+<div class="price-bar"><span style="width:100%"></span></div>
+</div>
+</div>
 
-    <p class="muted">
-      The published 2027 limited-scope pilot entry
-      schedule starts at €25,000 and increases
-      by €25,000 at each scheduled quarterly milestone.
-    </p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Commercial Window</th><th scope="col">Effective Period</th><th scope="col">Pilot Entry Price</th></tr></thead>
+<tbody>
+<tr data-price-row="2027-Q1"><td>Initial Offer / Q1 2027</td><td>Through March 31, 2027</td><td>€25,000</td></tr>
+<tr data-price-row="2027-Q2"><td>Q2 2027</td><td>April 1 — June 30</td><td>€50,000</td></tr>
+<tr data-price-row="2027-Q3"><td>Q3 2027</td><td>July 1 — September 30</td><td>€75,000</td></tr>
+<tr data-price-row="2027-Q4"><td>Q4 2027</td><td>October 1 — December 31</td><td>€100,000</td></tr>
+</tbody>
+</table>
+</div>
 
-    <div class="current-window">
+<div class="note">
+<strong>COMMERCIAL SCHEDULE:</strong>
+All prices refer to entry pricing for the defined limited-scope pilot offering, not automatic quarterly subscriptions. Scheduled changes occur at 00:00 UTC on April 1, July 1 and October 1, 2027. Scope, duration, availability, payment and access rights require a separate agreement. No 2028 pricing is announced.
+</div>
 
-      <div>
-        <h3 id="window-heading">
-          Published Pilot Schedule
-        </h3>
+<div class="grid">
+<div class="card"><div class="card-number">COMMERCIAL / 01</div><h3>Published Milestones</h3><p>Transparent quarterly entry pricing under the published 2027 schedule.</p></div>
+<div class="card"><div class="card-number">COMMERCIAL / 02</div><h3>Payment &amp; Agreement</h3><p>Payment arrangements, deliverables and binding commercial terms are established through a separate agreement.</p></div>
+<div class="card"><div class="card-number">COMMERCIAL / 03</div><h3>Selective Admission</h3><p>Commercial interest does not automatically grant protected runtime access or reserve capacity.</p></div>
+</div>
 
-        <p id="window-period">2027 commercial windows</p>
-        <p id="window-next">See schedule below.</p>
-      </div>
-
-      <strong id="window-price">—</strong>
-
-    </div>
-
-    <div class="quarter-grid">
-
-      <div class="quarter" data-quarter="2027-Q1">
-
-        <div class="quarter-name">Q1 2027</div>
-        <div class="quarter-price">€25,000</div>
-        <div class="quarter-dates">THROUGH MAR 31</div>
-        <div class="quarter-state">PUBLISHED WINDOW</div>
-
-        <div class="price-bar">
-          <span style="width:25%"></span>
-        </div>
-
-      </div>
-
-      <div class="quarter" data-quarter="2027-Q2">
-
-        <div class="quarter-name">Q2 2027</div>
-        <div class="quarter-price">€50,000</div>
-        <div class="quarter-dates">APR 01 — JUN 30</div>
-        <div class="quarter-state">+€25,000</div>
-
-        <div class="price-bar">
-          <span style="width:50%"></span>
-        </div>
-
-      </div>
-
-      <div class="quarter" data-quarter="2027-Q3">
-
-        <div class="quarter-name">Q3 2027</div>
-        <div class="quarter-price">€75,000</div>
-        <div class="quarter-dates">JUL 01 — SEP 30</div>
-        <div class="quarter-state">+€25,000</div>
-
-        <div class="price-bar">
-          <span style="width:75%"></span>
-        </div>
-
-      </div>
-
-      <div class="quarter" data-quarter="2027-Q4">
-
-        <div class="quarter-name">Q4 2027</div>
-        <div class="quarter-price">€100,000</div>
-        <div class="quarter-dates">OCT 01 — DEC 31</div>
-        <div class="quarter-state">+€25,000</div>
-
-        <div class="price-bar">
-          <span style="width:100%"></span>
-        </div>
-
-      </div>
-
-    </div>
-
-    <div class="table-wrap">
-
-      <table>
-
-        <thead>
-          <tr>
-            <th scope="col">Commercial Window</th>
-            <th scope="col">Effective Period</th>
-            <th scope="col">Pilot Entry Price</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          <tr>
-            <td>Initial Offer / Q1 2027</td>
-            <td>Through March 31, 2027</td>
-            <td>€25,000</td>
-          </tr>
-
-          <tr>
-            <td>Q2 2027</td>
-            <td>April 1 — June 30</td>
-            <td>€50,000</td>
-          </tr>
-
-          <tr>
-            <td>Q3 2027</td>
-            <td>July 1 — September 30</td>
-            <td>€75,000</td>
-          </tr>
-
-          <tr>
-            <td>Q4 2027</td>
-            <td>October 1 — December 31</td>
-            <td>€100,000</td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <div class="note">
-
-      <strong>COMMERCIAL SCHEDULE:</strong>
-
-      All prices refer to entry pricing for the
-      defined limited-scope pilot offering,
-      not automatic quarterly subscriptions.
-
-      Scheduled changes occur at 00:00 UTC
-      on April 1, July 1 and October 1, 2027.
-
-      Scope, duration, availability, payment and
-      access rights require a separate agreement.
-
-      No 2028 pricing is announced.
-
-    </div>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="card-number">COMMERCIAL / 01</div>
-        <h3>Published Milestones</h3>
-        <p>
-          Transparent quarterly entry pricing
-          under the published 2027 schedule.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">COMMERCIAL / 02</div>
-        <h3>Payment & Agreement</h3>
-        <p>
-          Payment arrangements, deliverables and
-          binding commercial terms are established
-          through a separate agreement.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">COMMERCIAL / 03</div>
-        <h3>Selective Admission</h3>
-        <p>
-          Commercial interest does not automatically
-          grant protected runtime access or reserve capacity.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
+<div class="buttons">
+<a class="btn application" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">REQUEST PILOT EVALUATION ↗</a>
+</div>
+<p class="muted small" style="text-align:center">Application submission does not lock the displayed price.</p>
+</div>
 </section>
 
 <section id="enterprise">
-  <div class="container">
+<div class="container">
+<div class="section-label">04 / ENTERPRISE FRAMEWORK</div>
+<h2>Evaluation before deployment.</h2>
+<p class="muted">The following are separate indicative offerings. They are not included automatically in the limited-scope quarterly pilot entry price.</p>
 
-    <div class="section-label">
-      04 / ENTERPRISE FRAMEWORK
-    </div>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Offering</th><th scope="col">Indicative Commercial Price</th></tr></thead>
+<tbody>
+<tr><td>Enterprise Pilot — 30 Days</td><td>€100,000</td></tr>
+<tr><td>Strategic Pilot — 60 Days</td><td>€250,000</td></tr>
+<tr><td>R&amp;D License — Annual</td><td>€150,000</td></tr>
+<tr><td>Business Runtime License — Annual</td><td>€500,000</td></tr>
+<tr><td>Enterprise Runtime License — Annual</td><td>€1,500,000</td></tr>
+<tr><td>Strategic Enterprise License — Annual</td><td>From €3,000,000</td></tr>
+<tr><td>Strategic Exclusive Commercial Rights</td><td>From €5,000,000</td></tr>
+</tbody>
+</table>
+</div>
 
-    <h2>Evaluation before deployment.</h2>
+<h3 style="margin-top:42px">Additional Engineering Services</h3>
 
-    <p class="muted">
-      The following are separate indicative offerings.
-      They are not included automatically in the
-      limited-scope quarterly pilot entry price.
-    </p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Service</th><th scope="col">Indicative Price</th></tr></thead>
+<tbody>
+<tr><td>Integration Assessment</td><td>From €50,000</td></tr>
+<tr><td>Custom Integration</td><td>From €150,000</td></tr>
+<tr><td>Extended Validation</td><td>From €100,000</td></tr>
+<tr><td>Evidence &amp; Audit Services</td><td>From €75,000</td></tr>
+<tr><td>Dedicated Engineering Support / Year</td><td>From €250,000</td></tr>
+</tbody>
+</table>
+</div>
 
-    <div class="table-wrap">
-
-      <table>
-
-        <thead>
-          <tr>
-            <th scope="col">Offering</th>
-            <th scope="col">Indicative Commercial Price</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          <tr>
-            <td>Enterprise Pilot — 30 Days</td>
-            <td>€100,000</td>
-          </tr>
-
-          <tr>
-            <td>Strategic Pilot — 60 Days</td>
-            <td>€250,000</td>
-          </tr>
-
-          <tr>
-            <td>R&amp;D License — Annual</td>
-            <td>€150,000</td>
-          </tr>
-
-          <tr>
-            <td>Business Runtime License — Annual</td>
-            <td>€500,000</td>
-          </tr>
-
-          <tr>
-            <td>Enterprise Runtime License — Annual</td>
-            <td>€1,500,000</td>
-          </tr>
-
-          <tr>
-            <td>Strategic Enterprise License — Annual</td>
-            <td>From €3,000,000</td>
-          </tr>
-
-          <tr>
-            <td>Strategic Exclusive Commercial Rights</td>
-            <td>From €5,000,000</td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <h3 style="margin-top:42px">
-      Additional Engineering Services
-    </h3>
-
-    <div class="table-wrap">
-
-      <table>
-
-        <thead>
-          <tr>
-            <th scope="col">Service</th>
-            <th scope="col">Indicative Price</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          <tr>
-            <td>Integration Assessment</td>
-            <td>From €50,000</td>
-          </tr>
-
-          <tr>
-            <td>Custom Integration</td>
-            <td>From €150,000</td>
-          </tr>
-
-          <tr>
-            <td>Extended Validation</td>
-            <td>From €100,000</td>
-          </tr>
-
-          <tr>
-            <td>Evidence &amp; Audit Services</td>
-            <td>From €75,000</td>
-          </tr>
-
-          <tr>
-            <td>Dedicated Engineering Support / Year</td>
-            <td>From €250,000</td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <div class="note">
-
-      <strong>LICENSING BOUNDARY:</strong>
-
-      Broader enterprise catalogue prices are
-      indicative and separate from the limited-scope
-      quarterly pilot schedule.
-
-      No source-code ownership, exclusivity,
-      unrestricted production access or security
-      certification is implied by the pricing.
-
-      Applicable taxes may be additional.
-
-    </div>
-
-  </div>
+<div class="note">
+<strong>LICENSING BOUNDARY:</strong>
+Broader enterprise catalogue prices are indicative and separate from the limited-scope quarterly pilot schedule. No source-code ownership, exclusivity, unrestricted production access or security certification is implied by the pricing. Applicable taxes may be additional.
+</div>
+</div>
 </section>
 
 <section id="process">
-  <div class="container">
+<div class="container">
+<div class="section-label">05 / CONTROLLED ENTERPRISE PROCESS</div>
+<h2>No deployment by assumption.</h2>
 
-    <div class="section-label">
-      05 / CONTROLLED ENTERPRISE PROCESS
-    </div>
-
-    <h2>No deployment by assumption.</h2>
-
-    <div class="grid">
-
-      <div class="card">
-        <div class="card-number">PHASE 01</div>
-        <h3>Qualification</h3>
-        <p>
-          Define the technical problem, evaluation
-          objectives and organizational requirements.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">PHASE 02</div>
-        <h3>Confidentiality</h3>
-        <p>
-          Establish appropriate disclosure and
-          protected implementation boundaries.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">PHASE 03</div>
-        <h3>Scope Definition</h3>
-        <p>
-          Specify scenarios, duration, acceptance
-          criteria and expected deliverables.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">PHASE 04</div>
-        <h3>Commercial Agreement</h3>
-        <p>
-          Confirm price, payment, access conditions
-          and contractual rights.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">PHASE 05</div>
-        <h3>Controlled Evaluation</h3>
-        <p>
-          Execute authorized tests and review
-          the resulting technical evidence.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">PHASE 06</div>
-        <h3>Production Decision</h3>
-        <p>
-          Assess operational and security readiness
-          independently from pilot participation.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
+<div class="grid">
+<div class="card"><div class="card-number">PHASE 01</div><h3>Qualification</h3><p>Define the technical problem, evaluation objectives and organizational requirements.</p></div>
+<div class="card"><div class="card-number">PHASE 02</div><h3>Confidentiality</h3><p>Establish appropriate disclosure and protected implementation boundaries.</p></div>
+<div class="card"><div class="card-number">PHASE 03</div><h3>Scope Definition</h3><p>Specify scenarios, duration, acceptance criteria and expected deliverables.</p></div>
+<div class="card"><div class="card-number">PHASE 04</div><h3>Commercial Agreement</h3><p>Confirm price, payment, access conditions and contractual rights.</p></div>
+<div class="card"><div class="card-number">PHASE 05</div><h3>Controlled Evaluation</h3><p>Execute authorized tests and review the resulting technical evidence.</p></div>
+<div class="card"><div class="card-number">PHASE 06</div><h3>Production Decision</h3><p>Assess operational and security readiness independently from pilot participation.</p></div>
+</div>
+</div>
 </section>
 
 <section id="resources">
-  <div class="container">
+<div class="container">
+<div class="section-label">06 / PUBLIC ENGINEERING RESOURCES</div>
+<h2>Public architecture. Protected runtime.</h2>
+<p class="muted">Begin with the public technical material. Review the applicable invariants, evidence boundaries and validation scope before requesting engineering evaluation.</p>
 
-    <div class="section-label">
-      06 / PUBLIC ENGINEERING RESOURCES
-    </div>
+<div class="grid">
+<div class="card resource-card">
+<div class="resource-icon">SPEC</div>
+<div class="card-number">PROTOCOL DOCUMENTATION</div>
+<h3>VRP Specification</h3>
+<p>Public architectural principles, protocol design information and declared engineering invariants.</p>
+<a class="resource-link" href="https://github.com/Endless33/VRP-specification" target="_blank" rel="noopener noreferrer">OPEN SPECIFICATION →</a>
+</div>
 
-    <h2>Public architecture. Protected runtime.</h2>
+<div class="card resource-card">
+<div class="resource-icon">TEST</div>
+<div class="card-number">EXTERNAL VALIDATION</div>
+<h3>Validation Kit</h3>
+<p>Public validation scenarios, bounded evidence and verification resources for external technical review.</p>
+<a class="resource-link" href="https://github.com/Endless33/vrp-validation-kit" target="_blank" rel="noopener noreferrer">OPEN VALIDATION KIT →</a>
+</div>
 
-    <p class="muted">
-      Begin with the public technical material.
-      Review the applicable invariants, evidence
-      boundaries and validation scope before
-      requesting engineering evaluation.
-    </p>
+<div class="card resource-card">
+<div class="resource-icon">UTC</div>
+<div class="card-number">COMMERCIAL INFORMATION</div>
+<h3>VRP Countdown</h3>
+<p>Public enterprise access information, pricing milestones and the source of this presentation.</p>
+<a class="resource-link" href="https://github.com/Endless33/vrp-countdown" target="_blank" rel="noopener noreferrer">OPEN REPOSITORY →</a>
+</div>
+</div>
 
-    <div class="grid">
+<div class="guide-panel" id="documentation-guide">
+<div class="section-label">PUBLIC DOCUMENTATION NAVIGATOR</div>
+<h3 style="margin-top:14px">Find the right technical resource.</h3>
+<label for="guide-topic">Select your area of interest.</label>
 
-      <div class="card resource-card">
+<select id="guide-topic">
+<option value="architecture">Architecture and session continuity</option>
+<option value="security">Security and authority integrity</option>
+<option value="validation">Validation and reproducibility</option>
+<option value="pricing">Commercial pricing</option>
+<option value="evaluation">Engineering evaluation process</option>
+<option value="protected">Protected runtime boundaries</option>
+</select>
 
-        <div class="resource-icon">SPEC</div>
+<div class="guide-answer" aria-live="polite">
+<h3 id="guide-title">Architecture and session continuity</h3>
+<p id="guide-text">Begin with the public VRP specification. Review the distinction between logical session identity and transport connectivity.</p>
+<a id="guide-link" href="https://github.com/Endless33/VRP-specification">OPEN RELEVANT RESOURCE →</a>
+</div>
 
-        <div class="card-number">
-          PROTOCOL DOCUMENTATION
-        </div>
-
-        <h3>VRP Specification</h3>
-
-        <p>
-          Public architectural principles,
-          protocol design information and
-          declared engineering invariants.
-        </p>
-
-        <a class="resource-link"
-           href="https://github.com/Endless33/VRP-specification"
-           target="_blank"
-           rel="noopener noreferrer">
-          OPEN SPECIFICATION →
-        </a>
-
-      </div>
-
-      <div class="card resource-card">
-
-        <div class="resource-icon">TEST</div>
-
-        <div class="card-number">
-          EXTERNAL VALIDATION
-        </div>
-
-        <h3>Validation Kit</h3>
-
-        <p>
-          Public validation scenarios,
-          bounded evidence and verification resources
-          for external technical review.
-        </p>
-
-        <a class="resource-link"
-           href="https://github.com/Endless33/vrp-validation-kit"
-           target="_blank"
-           rel="noopener noreferrer">
-          OPEN VALIDATION KIT →
-        </a>
-
-      </div>
-
-      <div class="card resource-card">
-
-        <div class="resource-icon">UTC</div>
-
-        <div class="card-number">
-          COMMERCIAL INFORMATION
-        </div>
-
-        <h3>VRP Countdown</h3>
-
-        <p>
-          Public enterprise access information,
-          pricing milestones and the source
-          of this presentation.
-        </p>
-
-        <a class="resource-link"
-           href="https://github.com/Endless33/vrp-countdown"
-           target="_blank"
-           rel="noopener noreferrer">
-          OPEN REPOSITORY →
-        </a>
-
-      </div>
-
-    </div>
-
-    <div class="guide-panel" id="documentation-guide">
-
-      <div class="section-label">
-        PUBLIC DOCUMENTATION NAVIGATOR
-      </div>
-
-      <h3 style="margin-top:14px">
-        Find the right technical resource.
-      </h3>
-
-      <label for="guide-topic">
-        Select your area of interest.
-      </label>
-
-      <select id="guide-topic">
-
-        <option value="architecture">
-          Architecture and session continuity
-        </option>
-
-        <option value="security">
-          Security and authority integrity
-        </option>
-
-        <option value="validation">
-          Validation and reproducibility
-        </option>
-
-        <option value="pricing">
-          Commercial pricing
-        </option>
-
-        <option value="evaluation">
-          Engineering evaluation process
-        </option>
-
-        <option value="protected">
-          Protected runtime boundaries
-        </option>
-
-      </select>
-
-      <div class="guide-answer" aria-live="polite">
-
-        <h3 id="guide-title">
-          Architecture and session continuity
-        </h3>
-
-        <p id="guide-text">
-          Begin with the public VRP specification.
-          Review the distinction between logical session
-          identity and transport connectivity.
-        </p>
-
-        <a id="guide-link"
-           href="https://github.com/Endless33/VRP-specification">
-          OPEN RELEVANT RESOURCE →
-        </a>
-
-      </div>
-
-      <p class="muted small">
-        This is a local, predefined documentation
-        navigator, not an AI assistant.
-        It does not collect questions, contact an
-        external service or access protected runtime data.
-      </p>
-
-    </div>
-
-  </div>
+<p class="muted small">This is a local, predefined documentation navigator, not an AI assistant. It does not collect questions, contact an external service or access protected runtime data.</p>
+</div>
+</div>
 </section>
 
 <section id="evaluation">
-  <div class="container">
+<div class="container">
+<div class="section-label">07 / ENGINEERING EVALUATION</div>
+<h2>Qualified engagement. Defined objectives.</h2>
+<p class="muted">This preparation guide is intended for technical evaluators, engineering teams and organizations considering a controlled VRP assessment.</p>
 
-    <div class="section-label">
-      07 / ENGINEERING EVALUATION
-    </div>
+<div class="boundary">
+<strong>SELECTIVE EVALUATION NOTICE</strong>
+<p>This page is not a public pilot registration queue. Completing the preparation guide does not submit an application, guarantee admission, reserve capacity or grant runtime access. Formal applications are submitted separately through the official external form.</p>
+</div>
 
-    <h2>Qualified engagement. Defined objectives.</h2>
+<div class="evaluation-panel">
 
-    <p class="muted">
-      This preparation guide is intended for technical
-      evaluators, engineering teams and organizations
-      considering a controlled VRP assessment.
-    </p>
+<div class="section-label" id="step-label">PREPARATION STEP 1 OF 5</div>
 
-    <div class="boundary">
+<div class="progress-track" id="evaluation-progress" role="progressbar" aria-label="Evaluation preparation progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
 
-      <strong>SELECTIVE EVALUATION NOTICE</strong>
+<div class="evaluation-step" data-step="0">
+<h3>Public review and technical observation</h3>
+<p>Review the public specification and validation materials before requesting controlled access.</p>
+<ul>
+<li>Identify a relevant public document.</li>
+<li>Identify an invariant or validation scenario.</li>
+<li>Prepare a specific technical observation.</li>
+</ul>
+<p><a href="#resources">Review public resources →</a></p>
+<label class="check-row"><input type="checkbox" data-confirm="0"><span>I understand the public review requirement.</span></label>
+</div>
 
-      <p>
-        This page is not a public pilot registration
-        queue. Completing the preparation guide does
-        not submit an application, guarantee admission,
-        reserve capacity or grant runtime access.
-      </p>
+<div class="evaluation-step" data-step="1" hidden>
+<h3>Organization and contact</h3>
+<p>Prepare your organization name, professional contact details, role and evaluation responsibility.</p>
+<p>This preparation guide does not request or store those details.</p>
+<label class="check-row"><input type="checkbox" data-confirm="1"><span>I understand the organizational qualification requirement.</span></label>
+</div>
 
-    </div>
+<div class="evaluation-step" data-step="2" hidden>
+<h3>Engineering problem and objectives</h3>
+<p>Prepare a non-sensitive description of your intended environment and technical problem.</p>
+<ul>
+<li>Expected network conditions.</li>
+<li>Continuity or security requirements.</li>
+<li>Measurable acceptance criteria.</li>
+<li>Relevant evaluation scenarios.</li>
+</ul>
+<label class="check-row"><input type="checkbox" data-confirm="2"><span>I understand the need for measurable engineering objectives.</span></label>
+</div>
 
-    <div class="evaluation-panel">
+<div class="evaluation-step" data-step="3" hidden>
+<h3>Readiness and commercial position</h3>
+<p>Review the published pilot entry schedule, evaluation scope and separate commercial agreement requirements.</p>
+<p><a href="#pricing">Review commercial pricing →</a></p>
+<label class="check-row"><input type="checkbox" data-confirm="3"><span>I understand that pricing does not guarantee admission or production access.</span></label>
+</div>
 
-      <div class="section-label" id="step-label">
-        PREPARATION STEP 1 OF 5
-      </div>
+<div class="evaluation-step" data-step="4" hidden>
+<h3>Confidentiality and next action</h3>
+<p>Initial communication must contain non-sensitive information only.</p>
+<p>Do not send credentials, private keys, production configurations, classified information or confidential network data.</p>
+<p>Detailed technical disclosure, scope, payment and access require separate agreement.</p>
+<label class="check-row"><input type="checkbox" data-confirm="4"><span>I understand the confidentiality and selective evaluation boundaries.</span></label>
+</div>
 
-      <div
-        class="progress-track"
-        id="evaluation-progress"
-        role="progressbar"
-        aria-label="Evaluation preparation progress"
-        aria-valuemin="1"
-        aria-valuemax="5"
-        aria-valuenow="1">
+<div class="step-actions">
+<button type="button" class="btn" id="step-back" disabled>BACK</button>
+<button type="button" class="btn primary" id="step-next" disabled>CONTINUE</button>
+</div>
 
-        <div
-          class="progress-fill"
-          id="progress-fill">
-        </div>
+<div id="evaluation-complete" hidden>
+<div class="boundary">
+<strong>PREPARATION GUIDE COMPLETED</strong>
+<p>No application has been submitted. No information has been transmitted by this guide. You may now proceed to the official external engineering application.</p>
+</div>
 
-      </div>
+<div class="buttons">
+<a class="btn application" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">PROCEED TO OFFICIAL APPLICATION ↗</a>
+<a class="btn" href="mailto:jumpingvpn@proton.me?subject=VRP%20Engineering%20Evaluation">CONTACT PROJECT OWNER</a>
+<button type="button" class="btn" id="step-restart">RESTART GUIDE</button>
+</div>
+</div>
 
-      <div class="evaluation-step" data-step="0">
+<p class="muted small">Preparation progress exists only in the current page. This guide is not a replacement for the formal application process.</p>
+</div>
 
-        <h3>Public review and technical observation</h3>
-
-        <p>
-          Review the public specification and validation
-          materials before requesting controlled access.
-        </p>
-
-        <ul>
-          <li>Identify a relevant public document.</li>
-          <li>Identify an invariant or validation scenario.</li>
-          <li>Prepare a specific technical observation.</li>
-        </ul>
-
-        <p>
-          <a href="#resources">Review public resources →</a>
-        </p>
-
-        <label class="check-row">
-          <input type="checkbox" data-confirm="0">
-          <span>
-            I understand the public review requirement.
-          </span>
-        </label>
-
-      </div>
-
-      <div class="evaluation-step" data-step="1" hidden>
-
-        <h3>Organization and contact</h3>
-
-        <p>
-          Prepare your organization name, professional
-          contact details, role and evaluation responsibility.
-        </p>
-
-        <p>
-          This preparation guide does not request or
-          store those details.
-        </p>
-
-        <label class="check-row">
-          <input type="checkbox" data-confirm="1">
-          <span>
-            I understand the organizational
-            qualification requirement.
-          </span>
-        </label>
-
-      </div>
-
-      <div class="evaluation-step" data-step="2" hidden>
-
-        <h3>Engineering problem and objectives</h3>
-
-        <p>
-          Prepare a non-sensitive description of
-          your intended environment and technical problem.
-        </p>
-
-        <ul>
-          <li>Expected network conditions.</li>
-          <li>Continuity or security requirements.</li>
-          <li>Measurable acceptance criteria.</li>
-          <li>Relevant evaluation scenarios.</li>
-        </ul>
-
-        <label class="check-row">
-          <input type="checkbox" data-confirm="2">
-          <span>
-            I understand the need for measurable
-            engineering objectives.
-          </span>
-        </label>
-
-      </div>
-
-      <div class="evaluation-step" data-step="3" hidden>
-
-        <h3>Readiness and commercial position</h3>
-
-        <p>
-          Review the published pilot entry schedule,
-          evaluation scope and separate commercial
-          agreement requirements.
-        </p>
-
-        <p>
-          <a href="#pricing">
-            Review commercial pricing →
-          </a>
-        </p>
-
-        <label class="check-row">
-          <input type="checkbox" data-confirm="3">
-          <span>
-            I understand that pricing does not
-            guarantee admission or production access.
-          </span>
-        </label>
-
-      </div>
-
-      <div class="evaluation-step" data-step="4" hidden>
-
-        <h3>Confidentiality and next action</h3>
-
-        <p>
-          Initial communication must contain
-          non-sensitive information only.
-        </p>
-
-        <p>
-          Do not send credentials, private keys,
-          production configurations, classified information
-          or confidential network data.
-        </p>
-
-        <p>
-          Detailed technical disclosure, scope,
-          payment and access require separate agreement.
-        </p>
-
-        <label class="check-row">
-          <input type="checkbox" data-confirm="4">
-          <span>
-            I understand the confidentiality and
-            selective evaluation boundaries.
-          </span>
-        </label>
-
-      </div>
-
-      <div class="step-actions">
-
-        <button
-          type="button"
-          class="btn"
-          id="step-back"
-          disabled>
-          BACK
-        </button>
-
-        <button
-          type="button"
-          class="btn primary"
-          id="step-next"
-          disabled>
-          CONTINUE
-        </button>
-
-      </div>
-
-      <div id="evaluation-complete" hidden>
-
-        <div class="boundary">
-
-          <strong>PREPARATION GUIDE COMPLETED</strong>
-
-          <p>
-            No application has been submitted.
-            No information has been transmitted.
-            You may now contact the project owner
-            regarding formal engineering qualification.
-          </p>
-
-        </div>
-
-        <div class="buttons">
-
-          <a class="btn primary"
-             href="mailto:jumpingvpn@proton.me?subject=VRP%20Engineering%20Evaluation">
-            CONTACT PROJECT OWNER
-          </a>
-
-          <button
-            type="button"
-            class="btn"
-            id="step-restart">
-            RESTART GUIDE
-          </button>
-
-        </div>
-
-      </div>
-
-      <p class="muted small">
-        Preparation progress exists only in this page's
-        current browser session. This guide is not
-        a replacement for the formal application process.
-      </p>
-
-    </div>
-
-  </div>
+<div class="application-panel">
+<div class="section-label">FORMAL APPLICATION</div>
+<h3>Ready for technical qualification?</h3>
+<p>Review the public materials and submit your evaluation objectives through the official external form. Do not submit confidential or sensitive technical data.</p>
+<div class="buttons">
+<a class="btn application" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">OPEN VRP APPLICATION FORM ↗</a>
+</div>
+<p>Hosted by Tally. Applications are subject to review and separate agreement.</p>
+</div>
+</div>
 </section>
 
 <section>
-  <div class="container">
+<div class="container">
+<div class="cta">
+<div class="section-label">SELECTIVE ENTERPRISE ACCESS</div>
+<h2 id="cta-price">Published 2027 pilot schedule.</h2>
+<p class="muted" id="cta-next" style="max-width:720px;margin:20px auto">Review the published commercial milestones.</p>
+<p class="muted">Selective access. Defined scope. Protected implementation. Evidence-oriented evaluation.</p>
 
-    <div class="cta">
+<div class="buttons">
+<a class="btn application" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">SUBMIT EVALUATION REQUEST ↗</a>
+<a class="btn primary" href="#evaluation">ENGINEERING EVALUATION</a>
+<a class="btn" href="#countdown">VIEW LIVE COUNTDOWN</a>
+<a class="btn" href="mailto:jumpingvpn@proton.me?subject=VRP%20Enterprise%20Pilot%20Inquiry">CONTACT FOR PILOT ACCESS</a>
+</div>
 
-      <div class="section-label">
-        SELECTIVE ENTERPRISE ACCESS
-      </div>
+<p class="muted small">External application. No automatic admission, price reservation or protected runtime access.</p>
 
-      <h2 id="cta-price">
-        Published 2027 pilot schedule.
-      </h2>
-
-      <p
-        class="muted"
-        id="cta-next"
-        style="max-width:720px;margin:20px auto">
-        Review the published commercial milestones.
-      </p>
-
-      <p class="muted">
-        Selective access. Defined scope.
-        Protected implementation.
-        Evidence-oriented evaluation.
-      </p>
-
-      <div class="buttons">
-
-        <a class="btn primary" href="#evaluation">
-          ENGINEERING EVALUATION
-        </a>
-
-        <a class="btn" href="#countdown">
-          VIEW LIVE COUNTDOWN
-        </a>
-
-        <a class="btn"
-           href="mailto:jumpingvpn@proton.me?subject=VRP%20Enterprise%20Pilot%20Inquiry">
-          CONTACT FOR PILOT ACCESS
-        </a>
-
-      </div>
-
-      <div class="slogan">
-        SESSION ≠ TRANSPORT
-        <br>
-        <span>CONTINUITY FIRST.</span>
-      </div>
-
-    </div>
-
-  </div>
+<div class="slogan">SESSION ≠ TRANSPORT<br><span>CONTINUITY FIRST.</span></div>
+</div>
+</div>
 </section>
 
 </main>
 
 <footer>
-  <div class="container">
+<div class="container">
+<strong>VRP</strong>
+<p>VEIL ROUTING PROTOCOL</p>
+<p>PUBLIC ARCHITECTURE · PROTECTED RUNTIME<br>SELECTIVE ENTERPRISE EVALUATION</p>
+<p>ENGINEERING OVER MARKETING<br>EVIDENCE OVER ASSUMPTIONS</p>
 
-    <strong>VRP</strong>
+<div class="buttons">
+<a class="btn application" href="https://tally.so/r/ZjQLN0" target="_blank" rel="noopener noreferrer">OFFICIAL ENGINEERING APPLICATION ↗</a>
+</div>
 
-    <p>VEIL ROUTING PROTOCOL</p>
-
-    <p>
-      PUBLIC ARCHITECTURE · PROTECTED RUNTIME
-      <br>
-      SELECTIVE ENTERPRISE EVALUATION
-    </p>
-
-    <p>
-      ENGINEERING OVER MARKETING
-      <br>
-      EVIDENCE OVER ASSUMPTIONS
-    </p>
-
-    <p>
-      <a href="mailto:jumpingvpn@proton.me">
-        jumpingvpn@proton.me
-      </a>
-    </p>
-
-    <p>
-      <a href="https://github.com/Endless33/vrp-countdown"
-         target="_blank"
-         rel="noopener noreferrer">
-        Project repository
-      </a>
-    </p>
-
-    <p>
-      © <span id="copyright-year">2026</span> VRP.
-      All rights reserved.
-    </p>
-
-    <p>
-      Commercial terms are subject to agreement.
-      No production authorization or security
-      certification is implied.
-    </p>
-
-  </div>
+<p><a href="mailto:jumpingvpn@proton.me">jumpingvpn@proton.me</a></p>
+<p><a href="https://github.com/Endless33/vrp-countdown" target="_blank" rel="noopener noreferrer">Project repository</a></p>
+<p>© <span id="copyright-year">2026</span> VRP. All rights reserved.</p>
+<p>Commercial terms are subject to agreement. No production authorization or security certification is implied.</p>
+</div>
 </footer>
 
 <script>
@@ -2683,1117 +837,694 @@ RUNTIME VERDICT........NOT MEASURED</pre>
 
 /*
 ==================================================
-VRP — UTC COMMERCIAL SCHEDULE
-==================================================
-
-Published pricing values preserved.
-
+VRP UTC COMMERCIAL SCHEDULE
 Browser time is informational.
-It is not a trusted contractual pricing authority.
-
 2028 pricing is not announced.
+==================================================
 */
 
-const pricingPhases = Object.freeze([
-
-  Object.freeze({
-    key:"2027-Q1",
-    start:Date.UTC(2026,9,28),
-    end:Date.UTC(2027,3,1),
-    current:25000,
-    next:50000,
-    period:"THROUGH 31 MARCH 2027",
-    targetDate:"01 APRIL 2027 · 00:00 UTC"
-  }),
-
-  Object.freeze({
-    key:"2027-Q2",
-    start:Date.UTC(2027,3,1),
-    end:Date.UTC(2027,6,1),
-    current:50000,
-    next:75000,
-    period:"01 APRIL — 30 JUNE 2027",
-    targetDate:"01 JULY 2027 · 00:00 UTC"
-  }),
-
-  Object.freeze({
-    key:"2027-Q3",
-    start:Date.UTC(2027,6,1),
-    end:Date.UTC(2027,9,1),
-    current:75000,
-    next:100000,
-    period:"01 JULY — 30 SEPTEMBER 2027",
-    targetDate:"01 OCTOBER 2027 · 00:00 UTC"
-  }),
-
-  Object.freeze({
-    key:"2027-Q4",
-    start:Date.UTC(2027,9,1),
-    end:Date.UTC(2028,0,1),
-    current:100000,
-    next:null,
-    period:"01 OCTOBER — 31 DECEMBER 2027",
-    targetDate:"01 JANUARY 2028 · 00:00 UTC"
-  })
-
+const pricingPhases=Object.freeze([
+Object.freeze({
+key:"2027-Q1",
+start:Date.UTC(2026,9,28),
+end:Date.UTC(2027,3,1),
+current:25000,
+next:50000,
+period:"THROUGH 31 MARCH 2027",
+targetDate:"01 APRIL 2027 · 00:00 UTC"
+}),
+Object.freeze({
+key:"2027-Q2",
+start:Date.UTC(2027,3,1),
+end:Date.UTC(2027,6,1),
+current:50000,
+next:75000,
+period:"01 APRIL — 30 JUNE 2027",
+targetDate:"01 JULY 2027 · 00:00 UTC"
+}),
+Object.freeze({
+key:"2027-Q3",
+start:Date.UTC(2027,6,1),
+end:Date.UTC(2027,9,1),
+current:75000,
+next:100000,
+period:"01 JULY — 30 SEPTEMBER 2027",
+targetDate:"01 OCTOBER 2027 · 00:00 UTC"
+}),
+Object.freeze({
+key:"2027-Q4",
+start:Date.UTC(2027,9,1),
+end:Date.UTC(2028,0,1),
+current:100000,
+next:null,
+period:"01 OCTOBER — 31 DECEMBER 2027",
+targetDate:"01 JANUARY 2028 · 00:00 UTC"
+})
 ]);
 
-const byId = id => document.getElementById(id);
+const byId=id=>document.getElementById(id);
 
-const euro = amount =>
-  new Intl.NumberFormat("en-IE",{
-    style:"currency",
-    currency:"EUR",
-    maximumFractionDigits:0
-  }).format(amount);
+const euro=amount=>new Intl.NumberFormat("en-IE",{
+style:"currency",
+currency:"EUR",
+maximumFractionDigits:0
+}).format(amount);
 
-function findPhase(now) {
-  return pricingPhases.find(
-    phase => now >= phase.start && now < phase.end
-  ) || null;
+function findPhase(now){
+return pricingPhases.find(
+phase=>now>=phase.start&&now<phase.end
+)||null;
 }
 
-function writeText(id,value) {
-  const element = byId(id);
-
-  if (element.textContent !== String(value)) {
-    element.textContent = value;
-  }
+function writeText(id,value){
+const element=byId(id);
+if(element.textContent!==String(value)){
+element.textContent=value;
+}
 }
 
-function writeTime(ms) {
-
-  const safe = Math.max(0,ms);
-
-  const days = Math.floor(safe / 86400000);
-
-  const hours = Math.floor(
-    (safe % 86400000) / 3600000
-  );
-
-  const minutes = Math.floor(
-    (safe % 3600000) / 60000
-  );
-
-  const seconds = Math.floor(
-    (safe % 60000) / 1000
-  );
-
-  writeText("days",String(days).padStart(3,"0"));
-  writeText("hours",String(hours).padStart(2,"0"));
-  writeText("minutes",String(minutes).padStart(2,"0"));
-  writeText("seconds",String(seconds).padStart(2,"0"));
+function writeTime(ms){
+const safe=Math.max(0,ms);
+const days=Math.floor(safe/86400000);
+const hours=Math.floor((safe%86400000)/3600000);
+const minutes=Math.floor((safe%3600000)/60000);
+const seconds=Math.floor((safe%60000)/1000);
+writeText("days",String(days).padStart(3,"0"));
+writeText("hours",String(hours).padStart(2,"0"));
+writeText("minutes",String(minutes).padStart(2,"0"));
+writeText("seconds",String(seconds).padStart(2,"0"));
 }
 
-let pricingConfigurationValid = false;
-let lastCommercialState = null;
+let pricingConfigurationValid=false;
+let lastCommercialState=null;
 
-function renderCommercialState(now,phase) {
+function renderCommercialState(now,phase){
 
-  const stateKey = !pricingConfigurationValid
-    ? "invalid"
-    : phase
-      ? phase.key
-      : now < pricingPhases[0].start
-        ? "before"
-        : "expired";
+const stateKey=!pricingConfigurationValid
+?"invalid"
+:phase
+?phase.key
+:now<pricingPhases[0].start
+?"before"
+:"expired";
 
-  if (stateKey === lastCommercialState) {
-    return;
-  }
+if(stateKey===lastCommercialState)return;
+lastCommercialState=stateKey;
 
-  lastCommercialState = stateKey;
+document.querySelectorAll("[data-quarter]").forEach(card=>{
+const item=pricingPhases.find(entry=>entry.key===card.dataset.quarter);
+const state=card.querySelector(".quarter-state");
+if(!item||!state)return;
 
-  document.querySelectorAll("[data-quarter]")
-    .forEach(card => {
+const active=pricingConfigurationValid&&phase!==null&&item.key===phase.key;
+card.classList.toggle("active",active);
 
-      const item = pricingPhases.find(
-        entry => entry.key === card.dataset.quarter
-      );
+if(!pricingConfigurationValid){
+state.textContent="PUBLISHED REFERENCE";
+}else if(active){
+state.textContent="CURRENT WINDOW";
+}else if(now>=item.end){
+state.textContent="COMPLETED WINDOW";
+}else{
+state.textContent="SCHEDULED WINDOW";
+}
+});
 
-      const state = card.querySelector(".quarter-state");
-
-      const active =
-        pricingConfigurationValid &&
-        phase !== null &&
-        item.key === phase.key;
-
-      card.classList.toggle("active",active);
-
-      if (!pricingConfigurationValid) {
-        state.textContent = "PUBLISHED REFERENCE";
-      } else if (active) {
-        state.textContent = "CURRENT WINDOW";
-      } else if (now >= item.end) {
-        state.textContent = "COMPLETED WINDOW";
-      } else {
-        state.textContent = "SCHEDULED WINDOW";
-      }
-
-    });
-
-  if (!pricingConfigurationValid) {
-
-    writeText("offer-status","SCHEDULE VERIFICATION UNAVAILABLE");
-    writeText("current-price","CONTACT FOR TERMS");
-    writeText("current-period","REFER TO PUBLISHED SCHEDULE");
-    writeText("milestone-heading","COUNTDOWN UNAVAILABLE");
-    writeText("countdown-target","—");
-    writeText("countdown-date","—");
-    writeText("next-price-heading","COMMERCIAL INFORMATION");
-    writeText("next-price","—");
-    writeText("next-price-note","Contact the project owner.");
-    writeText("window-heading","Published Schedule");
-    writeText("window-price","Contact for terms");
-    writeText("window-period","Live pricing unavailable");
-    writeText("window-next","Refer to published commercial terms.");
-    writeText("cta-price","Contact for commercial terms.");
-    writeText("cta-next","Live pricing display unavailable.");
-
-    return;
-  }
-
-  if (!phase) {
-
-    const before = now < pricingPhases[0].start;
-
-    writeText(
-      "offer-status",
-      before
-        ? "PUBLISHED PILOT SCHEDULE"
-        : "2027 SCHEDULE COMPLETED"
-    );
-
-    writeText("current-price","CONTACT FOR TERMS");
-
-    writeText(
-      "current-period",
-      before
-        ? "SCHEDULE NOT YET ACTIVE"
-        : "2028 PRICING NOT ANNOUNCED"
-    );
-
-    writeText("milestone-heading","COMMERCIAL SCHEDULE");
-
-    writeText(
-      "countdown-target",
-      before
-        ? "COUNTDOWN NOT YET ACTIVE"
-        : "NO FUTURE MILESTONE ANNOUNCED"
-    );
-
-    writeText("countdown-date","—");
-    writeText("next-price-heading","FUTURE COMMERCIAL TERMS");
-    writeText("next-price","TO BE ANNOUNCED");
-
-    writeText(
-      "next-price-note",
-      "No automatic pricing assumption."
-    );
-
-    writeText(
-      "window-heading",
-      before
-        ? "Published Pilot Schedule"
-        : "2027 Pricing Schedule Completed"
-    );
-
-    writeText("window-price","Contact for terms");
-    writeText("window-period","No active published window");
-    writeText("window-next","Contact the project owner.");
-
-    writeText("cta-price","Contact for commercial terms.");
-
-    writeText(
-      "cta-next",
-      "No active published pilot pricing window."
-    );
-
-    return;
-  }
-
-  const price = euro(phase.current);
-
-  const endDate = new Date(
-    phase.end - 1
-  ).toLocaleDateString("en-GB",{
-    day:"numeric",
-    month:"long",
-    year:"numeric",
-    timeZone:"UTC"
-  });
-
-  writeText("offer-status","CURRENT PILOT OFFER");
-  writeText("current-price",price);
-  writeText("current-period",phase.period);
-
-  writeText("window-heading","Current Pilot Access Window");
-  writeText("window-price",price);
-  writeText("window-period",phase.period);
-
-  writeText(
-    "cta-price",
-    price + " through " + endDate + "."
-  );
-
-  writeText("countdown-date",phase.targetDate);
-
-  if (phase.next === null) {
-
-    writeText(
-      "milestone-heading",
-      "COUNTDOWN TO END OF 2027 SCHEDULE"
-    );
-
-    writeText(
-      "countdown-target",
-      "2027 PRICING PERIOD ENDS"
-    );
-
-    writeText(
-      "next-price-heading",
-      "2028 COMMERCIAL PRICING"
-    );
-
-    writeText("next-price","TO BE ANNOUNCED");
-
-    writeText(
-      "next-price-note",
-      "2028 commercial pricing has not been announced."
-    );
-
-    writeText(
-      "window-next",
-      "2028 pricing has not been announced."
-    );
-
-    writeText(
-      "cta-next",
-      "The published 2027 schedule ends on December 31. " +
-      "Contact the project owner for future terms."
-    );
-
-  } else {
-
-    const next = euro(phase.next);
-
-    writeText(
-      "milestone-heading",
-      "COUNTDOWN TO NEXT PRICE INCREASE"
-    );
-
-    writeText(
-      "countdown-target",
-      price + " → " + next
-    );
-
-    writeText(
-      "next-price-heading",
-      "NEXT QUARTERLY PILOT PRICE"
-    );
-
-    writeText("next-price",next);
-
-    writeText(
-      "next-price-note",
-      "Effective " + phase.targetDate + "."
-    );
-
-    writeText(
-      "window-next",
-      "Next: " + next + " · " + phase.targetDate
-    );
-
-    writeText(
-      "cta-next",
-      "Next scheduled pilot entry price: " +
-      next + ". Effective " + phase.targetDate + "."
-    );
-
-  }
-
+if(!pricingConfigurationValid){
+writeText("offer-status","SCHEDULE VERIFICATION UNAVAILABLE");
+writeText("current-price","CONTACT FOR TERMS");
+writeText("current-period","REFER TO PUBLISHED SCHEDULE");
+writeText("milestone-heading","COUNTDOWN UNAVAILABLE");
+writeText("countdown-target","—");
+writeText("countdown-date","—");
+writeText("next-price-heading","COMMERCIAL INFORMATION");
+writeText("next-price","—");
+writeText("next-price-note","Contact the project owner.");
+writeText("window-heading","Published Schedule");
+writeText("window-price","Contact for terms");
+writeText("window-period","Live pricing unavailable");
+writeText("window-next","Refer to published commercial terms.");
+writeText("cta-price","Contact for commercial terms.");
+writeText("cta-next","Live pricing display unavailable.");
+return;
 }
 
-function updateCountdown() {
+if(!phase){
+const before=now<pricingPhases[0].start;
+writeText("offer-status",before?"PUBLISHED PILOT SCHEDULE":"2027 SCHEDULE COMPLETED");
+writeText("current-price","CONTACT FOR TERMS");
+writeText("current-period",before?"SCHEDULE NOT YET ACTIVE":"2028 PRICING NOT ANNOUNCED");
+writeText("milestone-heading","COMMERCIAL SCHEDULE");
+writeText("countdown-target",before?"COUNTDOWN NOT YET ACTIVE":"NO FUTURE MILESTONE ANNOUNCED");
+writeText("countdown-date","—");
+writeText("next-price-heading","FUTURE COMMERCIAL TERMS");
+writeText("next-price","TO BE ANNOUNCED");
+writeText("next-price-note","No automatic pricing assumption.");
+writeText("window-heading",before?"Published Pilot Schedule":"2027 Pricing Schedule Completed");
+writeText("window-price","Contact for terms");
+writeText("window-period","No active published window");
+writeText("window-next","Contact the project owner.");
+writeText("cta-price","Contact for commercial terms.");
+writeText("cta-next","No active published pilot pricing window.");
+return;
+}
 
-  const now = Date.now();
+const price=euro(phase.current);
+const endDate=new Date(phase.end-1).toLocaleDateString("en-GB",{
+day:"numeric",month:"long",year:"numeric",timeZone:"UTC"
+});
 
-  const phase = pricingConfigurationValid
-    ? findPhase(now)
-    : null;
+writeText("offer-status","CURRENT PILOT OFFER");
+writeText("current-price",price);
+writeText("current-period",phase.period);
+writeText("window-heading","Current Pilot Access Window");
+writeText("window-price",price);
+writeText("window-period",phase.period);
+writeText("cta-price",price+" through "+endDate+".");
+writeText("countdown-date",phase.targetDate);
 
-  writeText(
-    "copyright-year",
-    new Date(now).getUTCFullYear()
-  );
+if(phase.next===null){
+writeText("milestone-heading","COUNTDOWN TO END OF 2027 SCHEDULE");
+writeText("countdown-target","2027 PRICING PERIOD ENDS");
+writeText("next-price-heading","2028 COMMERCIAL PRICING");
+writeText("next-price","TO BE ANNOUNCED");
+writeText("next-price-note","2028 commercial pricing has not been announced.");
+writeText("window-next","2028 pricing has not been announced.");
+writeText("cta-next","The published 2027 schedule ends on December 31. Contact the project owner for future terms.");
+}else{
+const next=euro(phase.next);
+writeText("milestone-heading","COUNTDOWN TO NEXT PRICE INCREASE");
+writeText("countdown-target",price+" → "+next);
+writeText("next-price-heading","NEXT QUARTERLY PILOT PRICE");
+writeText("next-price",next);
+writeText("next-price-note","Effective "+phase.targetDate+".");
+writeText("window-next","Next: "+next+" · "+phase.targetDate);
+writeText("cta-next","Next scheduled pilot entry price: "+next+". Effective "+phase.targetDate+".");
+}
+}
 
-  writeTime(
-    phase ? phase.end - now : 0
-  );
-
-  renderCommercialState(now,phase);
+function updateCountdown(){
+const now=Date.now();
+const phase=pricingConfigurationValid?findPhase(now):null;
+writeText("copyright-year",new Date(now).getUTCFullYear());
+writeTime(phase?phase.end-now:0);
+renderCommercialState(now,phase);
 }
 
 /*
 ==================================================
 PUBLIC ARCHITECTURE ILLUSTRATION
+Conceptual states only. No protected runtime access.
 ==================================================
-
-Visual states are predefined.
-They are not connected to the protected runtime.
 */
 
-const architectureModels = {
-
-  normal:{
-    active:["a","d"],
-    failed:[],
-    text:
-      "Conceptual model: transport paths available. " +
-      "Logical identity is represented separately."
-  },
-
-  migration:{
-    active:["b","e"],
-    failed:["a","d"],
-    text:
-      "Conceptual model: replacement paths selected. " +
-      "Identity preservation is the validation target."
-  },
-
-  blackout:{
-    active:[],
-    failed:["a","b","c","d","e","f"],
-    text:
-      "Conceptual model: all illustrated paths unavailable. " +
-      "Actual identity retention and recovery remain " +
-      "runtime qualification questions."
-  },
-
-  recovery:{
-    active:["c","f"],
-    failed:["a","d"],
-    text:
-      "Conceptual model: replacement connectivity restored. " +
-      "Transport recovery alone does not prove continuity."
-  }
-
+const architectureModels={
+normal:{
+active:["a","d"],
+failed:[],
+text:"Conceptual model: transport paths available. Logical identity is represented separately."
+},
+migration:{
+active:["b","e"],
+failed:["a","d"],
+text:"Conceptual model: replacement paths selected. Identity preservation is the validation target."
+},
+blackout:{
+active:[],
+failed:["a","b","c","d","e","f"],
+text:"Conceptual model: all illustrated paths unavailable. Actual identity retention and recovery remain runtime qualification questions."
+},
+recovery:{
+active:["c","f"],
+failed:["a","d"],
+text:"Conceptual model: replacement connectivity restored. Transport recovery alone does not prove continuity."
+}
 };
 
-function setArchitecture(name) {
+function setArchitecture(name){
+const model=architectureModels[name];
+if(!model)return;
 
-  const model = architectureModels[name];
+["a","b","c","d","e","f"].forEach(key=>{
+const path=byId("path-"+key);
+path.classList.toggle("active",model.active.includes(key));
+path.classList.toggle("failed",model.failed.includes(key));
+});
 
-  if (!model) return;
+byId("session-circle").setAttribute("stroke",name==="blackout"?"#ffc66d":"#57ffb0");
 
-  ["a","b","c","d","e","f"].forEach(key => {
+document.querySelectorAll("[data-architecture]").forEach(button=>{
+const active=button.dataset.architecture===name;
+button.classList.toggle("active",active);
+button.setAttribute("aria-pressed",String(active));
+});
 
-    const path = byId("path-" + key);
-
-    path.classList.toggle(
-      "active",
-      model.active.includes(key)
-    );
-
-    path.classList.toggle(
-      "failed",
-      model.failed.includes(key)
-    );
-
-  });
-
-  byId("session-circle").setAttribute(
-    "stroke",
-    name === "blackout" ? "#ffc66d" : "#57ffb0"
-  );
-
-  document.querySelectorAll("[data-architecture]")
-    .forEach(button => {
-
-      const active =
-        button.dataset.architecture === name;
-
-      button.classList.toggle("active",active);
-
-      button.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-
-    });
-
-  writeText("architecture-status",model.text);
+writeText("architecture-status",model.text);
 }
 
-document.querySelectorAll("[data-architecture]")
-  .forEach(button => {
-
-    button.addEventListener("click",() => {
-      setArchitecture(button.dataset.architecture);
-    });
-
-  });
+document.querySelectorAll("[data-architecture]").forEach(button=>{
+button.addEventListener("click",()=>setArchitecture(button.dataset.architecture));
+});
 
 /*
 ==================================================
 PUBLIC CONCEPTUAL VALIDATION
+Not executed runtime tests.
 ==================================================
 */
 
-const scenarios = {
-
-  failure:{
-    description:
-      "Transport failure is modeled as a recovery event " +
-      "rather than automatic logical session termination.",
-
-    lines:[
-      "MODEL..................PUBLIC ILLUSTRATION",
-      "SCENARIO...............NETWORK FAILURE",
-      "TRANSPORT..............FAILED",
-      "RECOVERY...............REQUESTED",
-      "IDENTITY TARGET........PRESERVATION",
-      "RUNTIME VERDICT........NOT MEASURED"
-    ]
-  },
-
-  migration:{
-    description:
-      "An admissible replacement transport path is " +
-      "modeled independently of logical session identity.",
-
-    lines:[
-      "MODEL..................PUBLIC ILLUSTRATION",
-      "SCENARIO...............PATH MIGRATION",
-      "OLD PATH...............UNAVAILABLE",
-      "NEW PATH...............REPLACEMENT",
-      "IDENTITY TARGET........UNCHANGED",
-      "RUNTIME VERDICT........NOT MEASURED"
-    ]
-  },
-
-  replay:{
-    description:
-      "The security requirement is rejection of replayed " +
-      "operations without unauthorized canonical mutation.",
-
-    lines:[
-      "MODEL..................PUBLIC ILLUSTRATION",
-      "SCENARIO...............REPLAY ATTEMPT",
-      "EXPECTED ADMISSION.....REJECTED",
-      "CANONICAL TARGET.......UNCHANGED",
-      "RUNTIME VERDICT........NOT MEASURED"
-    ]
-  },
-
-  blackout:{
-    description:
-      "Temporary transport loss is modeled separately " +
-      "from logical identity. Actual recovery requires evidence.",
-
-    lines:[
-      "MODEL..................PUBLIC ILLUSTRATION",
-      "SCENARIO...............BLACKOUT RECOVERY",
-      "TRANSPORT..............OFFLINE",
-      "RECOVERY...............CONDITIONAL",
-      "IDENTITY TARGET........PRESERVATION",
-      "RUNTIME VERDICT........NOT MEASURED"
-    ]
-  },
-
-  authority:{
-    description:
-      "The authority requirement is rejection of stale " +
-      "operations without prohibited authority rollback.",
-
-    lines:[
-      "MODEL..................PUBLIC ILLUSTRATION",
-      "SCENARIO...............AUTHORITY CONFLICT",
-      "STALE OPERATION........PRESENTED",
-      "EXPECTED ADMISSION.....REJECTED",
-      "AUTHORITY TARGET.......NO ROLLBACK",
-      "RUNTIME VERDICT........NOT MEASURED"
-    ]
-  }
-
+const scenarios={
+failure:{
+description:"Transport failure is modeled as a recovery event rather than automatic logical session termination.",
+lines:[
+"MODEL..................PUBLIC ILLUSTRATION",
+"SCENARIO...............NETWORK FAILURE",
+"TRANSPORT..............FAILED",
+"RECOVERY...............REQUESTED",
+"IDENTITY TARGET........PRESERVATION",
+"RUNTIME VERDICT........NOT MEASURED"
+]
+},
+migration:{
+description:"An admissible replacement transport path is modeled independently of logical session identity.",
+lines:[
+"MODEL..................PUBLIC ILLUSTRATION",
+"SCENARIO...............PATH MIGRATION",
+"OLD PATH...............UNAVAILABLE",
+"NEW PATH...............REPLACEMENT",
+"IDENTITY TARGET........UNCHANGED",
+"RUNTIME VERDICT........NOT MEASURED"
+]
+},
+replay:{
+description:"The security requirement is rejection of replayed operations without unauthorized canonical mutation.",
+lines:[
+"MODEL..................PUBLIC ILLUSTRATION",
+"SCENARIO...............REPLAY ATTEMPT",
+"EXPECTED ADMISSION.....REJECTED",
+"CANONICAL TARGET.......UNCHANGED",
+"RUNTIME VERDICT........NOT MEASURED"
+]
+},
+blackout:{
+description:"Temporary transport loss is modeled separately from logical identity. Actual recovery requires evidence.",
+lines:[
+"MODEL..................PUBLIC ILLUSTRATION",
+"SCENARIO...............BLACKOUT RECOVERY",
+"TRANSPORT..............OFFLINE",
+"RECOVERY...............CONDITIONAL",
+"IDENTITY TARGET........PRESERVATION",
+"RUNTIME VERDICT........NOT MEASURED"
+]
+},
+authority:{
+description:"The authority requirement is rejection of stale operations without prohibited authority rollback.",
+lines:[
+"MODEL..................PUBLIC ILLUSTRATION",
+"SCENARIO...............AUTHORITY CONFLICT",
+"STALE OPERATION........PRESENTED",
+"EXPECTED ADMISSION.....REJECTED",
+"AUTHORITY TARGET.......NO ROLLBACK",
+"RUNTIME VERDICT........NOT MEASURED"
+]
+}
 };
 
-function setScenario(name) {
+function setScenario(name){
+const scenario=scenarios[name];
+if(!scenario)return;
 
-  const scenario = scenarios[name];
+document.querySelectorAll("[data-scenario]").forEach(button=>{
+const active=button.dataset.scenario===name;
+button.classList.toggle("active",active);
+button.setAttribute("aria-pressed",String(active));
+});
 
-  if (!scenario) return;
-
-  document.querySelectorAll("[data-scenario]")
-    .forEach(button => {
-
-      const active =
-        button.dataset.scenario === name;
-
-      button.classList.toggle("active",active);
-
-      button.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-
-    });
-
-  writeText("terminal",scenario.lines.join("\n"));
-
-  writeText(
-    "scenario-description",
-    scenario.description
-  );
+writeText("terminal",scenario.lines.join("\n"));
+writeText("scenario-description",scenario.description);
 }
 
-document.querySelectorAll("[data-scenario]")
-  .forEach(button => {
-
-    button.addEventListener("click",() => {
-      setScenario(button.dataset.scenario);
-    });
-
-  });
+document.querySelectorAll("[data-scenario]").forEach(button=>{
+button.addEventListener("click",()=>setScenario(button.dataset.scenario));
+});
 
 /*
 ==================================================
 LOCAL DOCUMENTATION NAVIGATOR
+No AI backend or external API.
 ==================================================
-
-Predefined public resource navigation.
-No AI backend, external API or private data.
 */
 
-const documentationGuide = {
-
-  architecture:{
-    title:"Architecture and session continuity",
-    text:
-      "Begin with the public VRP specification. " +
-      "Review the distinction between logical session " +
-      "identity and transport connectivity.",
-    link:
-      "https://github.com/Endless33/VRP-specification"
-  },
-
-  security:{
-    title:"Security and authority integrity",
-    text:
-      "Review the public specification and its security " +
-      "requirements. Distinguish declared invariants " +
-      "from independently verified runtime results.",
-    link:
-      "https://github.com/Endless33/VRP-specification"
-  },
-
-  validation:{
-    title:"Validation and reproducibility",
-    text:
-      "Review the external validation kit, applicable " +
-      "scenarios, evidence boundaries and acceptance criteria.",
-    link:
-      "https://github.com/Endless33/vrp-validation-kit"
-  },
-
-  pricing:{
-    title:"Commercial pricing",
-    text:
-      "The published 2027 entry schedule is €25,000, " +
-      "€50,000, €75,000 and €100,000. " +
-      "These are limited-scope pilot entry prices, " +
-      "not quarterly subscriptions.",
-    link:"#pricing"
-  },
-
-  evaluation:{
-    title:"Engineering evaluation process",
-    text:
-      "Review the public documentation, prepare a " +
-      "specific technical observation and define " +
-      "measurable evaluation objectives.",
-    link:"#evaluation"
-  },
-
-  protected:{
-    title:"Protected runtime boundaries",
-    text:
-      "Public review does not grant access to protected " +
-      "implementation, source code or internal runtime data. " +
-      "Controlled evaluation requires separate agreement.",
-    link:"#process"
-  }
-
+const documentationGuide={
+architecture:{
+title:"Architecture and session continuity",
+text:"Begin with the public VRP specification. Review the distinction between logical session identity and transport connectivity.",
+link:"https://github.com/Endless33/VRP-specification"
+},
+security:{
+title:"Security and authority integrity",
+text:"Review the public specification and its security requirements. Distinguish declared invariants from independently verified runtime results.",
+link:"https://github.com/Endless33/VRP-specification"
+},
+validation:{
+title:"Validation and reproducibility",
+text:"Review the external validation kit, applicable scenarios, evidence boundaries and acceptance criteria.",
+link:"https://github.com/Endless33/vrp-validation-kit"
+},
+pricing:{
+title:"Commercial pricing",
+text:"The published 2027 entry schedule is €25,000, €50,000, €75,000 and €100,000. These are limited-scope pilot entry prices, not quarterly subscriptions.",
+link:"#pricing"
+},
+evaluation:{
+title:"Engineering evaluation process",
+text:"Review the public documentation, prepare a specific technical observation and define measurable evaluation objectives. Formal applications are available through the official external form.",
+link:"#evaluation"
+},
+protected:{
+title:"Protected runtime boundaries",
+text:"Public review does not grant access to protected implementation, source code or internal runtime data. Controlled evaluation requires separate agreement.",
+link:"#process"
+}
 };
 
-byId("guide-topic").addEventListener("change",event => {
-
-  const item = documentationGuide[event.target.value];
-
-  if (!item) return;
-
-  writeText("guide-title",item.title);
-  writeText("guide-text",item.text);
-
-  byId("guide-link").setAttribute(
-    "href",
-    item.link
-  );
-
+byId("guide-topic").addEventListener("change",event=>{
+const item=documentationGuide[event.target.value];
+if(!item)return;
+writeText("guide-title",item.title);
+writeText("guide-text",item.text);
+byId("guide-link").setAttribute("href",item.link);
 });
 
 /*
 ==================================================
 LOCAL EVALUATION PREPARATION GUIDE
-==================================================
-
 No application submission.
-No network requests.
+No network requests by this guide.
 No persistent storage.
+==================================================
 */
 
-let evaluationStep = 0;
-let evaluationComplete = false;
+let evaluationStep=0;
+let evaluationComplete=false;
+const confirmations=[false,false,false,false,false];
 
-const confirmations = [
-  false,false,false,false,false
-];
+function renderEvaluation(){
 
-function renderEvaluation() {
+document.querySelectorAll("[data-step]").forEach(panel=>{
+panel.hidden=evaluationComplete||Number(panel.dataset.step)!==evaluationStep;
+});
 
-  document.querySelectorAll("[data-step]")
-    .forEach(panel => {
+writeText("step-label",evaluationComplete
+?"PREPARATION COMPLETE"
+:"PREPARATION STEP "+(evaluationStep+1)+" OF 5");
 
-      panel.hidden =
-        evaluationComplete ||
-        Number(panel.dataset.step) !== evaluationStep;
+const progress=evaluationComplete?5:evaluationStep+1;
+byId("progress-fill").style.width=(progress*20)+"%";
+byId("evaluation-progress").setAttribute("aria-valuenow",String(progress));
 
-    });
+byId("step-back").disabled=evaluationStep===0||evaluationComplete;
+byId("step-next").disabled=!confirmations[evaluationStep]||evaluationComplete;
 
-  writeText(
-    "step-label",
-    evaluationComplete
-      ? "PREPARATION COMPLETE"
-      : "PREPARATION STEP " +
-        (evaluationStep + 1) + " OF 5"
-  );
+byId("step-back").hidden=evaluationComplete;
+byId("step-next").hidden=evaluationComplete;
 
-  const progress = evaluationComplete
-    ? 5
-    : evaluationStep + 1;
-
-  byId("progress-fill").style.width =
-    (progress * 20) + "%";
-
-  byId("evaluation-progress").setAttribute(
-    "aria-valuenow",
-    String(progress)
-  );
-
-  byId("step-back").disabled =
-    evaluationStep === 0 || evaluationComplete;
-
-  byId("step-next").disabled =
-    !confirmations[evaluationStep] ||
-    evaluationComplete;
-
-  byId("step-back").hidden = evaluationComplete;
-  byId("step-next").hidden = evaluationComplete;
-
-  writeText(
-    "step-next",
-    evaluationStep === 4
-      ? "COMPLETE PREPARATION"
-      : "CONTINUE"
-  );
-
-  byId("evaluation-complete").hidden =
-    !evaluationComplete;
+writeText("step-next",evaluationStep===4?"COMPLETE PREPARATION":"CONTINUE");
+byId("evaluation-complete").hidden=!evaluationComplete;
 }
 
-document.querySelectorAll("[data-confirm]")
-  .forEach(input => {
-
-    input.addEventListener("change",() => {
-
-      confirmations[
-        Number(input.dataset.confirm)
-      ] = input.checked;
-
-      renderEvaluation();
-
-    });
-
-  });
-
-byId("step-back").addEventListener("click",() => {
-
-  if (evaluationStep > 0 && !evaluationComplete) {
-    evaluationStep--;
-    renderEvaluation();
-  }
-
+document.querySelectorAll("[data-confirm]").forEach(input=>{
+input.addEventListener("change",()=>{
+confirmations[Number(input.dataset.confirm)]=input.checked;
+renderEvaluation();
+});
 });
 
-byId("step-next").addEventListener("click",() => {
-
-  if (
-    evaluationComplete ||
-    !confirmations[evaluationStep]
-  ) return;
-
-  if (evaluationStep < 4) {
-
-    evaluationStep++;
-
-  } else {
-
-    evaluationComplete =
-      confirmations.every(Boolean);
-
-  }
-
-  renderEvaluation();
-
+byId("step-back").addEventListener("click",()=>{
+if(evaluationStep>0&&!evaluationComplete){
+evaluationStep--;
+renderEvaluation();
+}
 });
 
-byId("step-restart").addEventListener("click",() => {
+byId("step-next").addEventListener("click",()=>{
+if(evaluationComplete||!confirmations[evaluationStep])return;
+if(evaluationStep<4){
+evaluationStep++;
+}else{
+evaluationComplete=confirmations.every(Boolean);
+}
+renderEvaluation();
+});
 
-  evaluationStep = 0;
-  evaluationComplete = false;
-
-  confirmations.fill(false);
-
-  document.querySelectorAll("[data-confirm]")
-    .forEach(input => {
-      input.checked = false;
-    });
-
-  renderEvaluation();
-
+byId("step-restart").addEventListener("click",()=>{
+evaluationStep=0;
+evaluationComplete=false;
+confirmations.fill(false);
+document.querySelectorAll("[data-confirm]").forEach(input=>{
+input.checked=false;
+});
+renderEvaluation();
 });
 
 /*
 ==================================================
 VRP WATER CLOCK — SYNTHESIZED AUDIO
-==================================================
-
-One synthesized water drop per observed second.
+Original frequency sweep and gain envelope.
 No remote audio or external libraries.
 Explicit user interaction required.
-Audio disabled by default.
 No catch-up bursts after suspension.
+==================================================
 */
 
-let audioContext = null;
-let soundEnabled = false;
-let soundStarting = false;
-let lastDropSecond = -1;
+let audioContext=null;
+let soundEnabled=false;
+let soundStarting=false;
+let lastDropSecond=-1;
 
-const soundButton = byId("sound-toggle");
-const soundLabel = byId("sound-label");
+const soundButton=byId("sound-toggle");
+const soundLabel=byId("sound-label");
 
-function setSoundUI(enabled) {
-
-  soundButton.classList.toggle("active",enabled);
-
-  soundButton.setAttribute(
-    "aria-pressed",
-    String(enabled)
-  );
-
-  soundLabel.textContent = enabled
-    ? "WATER CLOCK ACTIVE · MUTE"
-    : "ENABLE WATER CLOCK";
+function setSoundUI(enabled){
+soundButton.classList.toggle("active",enabled);
+soundButton.setAttribute("aria-pressed",String(enabled));
+soundLabel.textContent=enabled
+?"WATER CLOCK ACTIVE · MUTE"
+:"ENABLE WATER CLOCK";
 }
 
-function isCountdownActive() {
-
-  return pricingConfigurationValid &&
-    findPhase(Date.now()) !== null;
+function isCountdownActive(){
+return pricingConfigurationValid&&findPhase(Date.now())!==null;
 }
 
-function playWaterDrop() {
+function playWaterDrop(){
 
-  if (!soundEnabled || !audioContext) return;
+if(!soundEnabled||!audioContext)return;
+if(audioContext.state!=="running")return;
+if(!isCountdownActive()||document.hidden)return;
 
-  if (audioContext.state !== "running") return;
+const now=audioContext.currentTime;
+const oscillator=audioContext.createOscillator();
+const filter=audioContext.createBiquadFilter();
+const gain=audioContext.createGain();
 
-  if (!isCountdownActive() || document.hidden) return;
+oscillator.type="sine";
 
-  const now = audioContext.currentTime;
+oscillator.frequency.setValueAtTime(950,now);
+oscillator.frequency.exponentialRampToValueAtTime(520,now+0.055);
+oscillator.frequency.exponentialRampToValueAtTime(360,now+0.17);
 
-  const oscillator = audioContext.createOscillator();
+filter.type="lowpass";
+filter.frequency.value=1600;
+filter.Q.value=0.8;
 
-  const filter = audioContext.createBiquadFilter();
+gain.gain.setValueAtTime(0.0001,now);
+gain.gain.exponentialRampToValueAtTime(0.075,now+0.009);
+gain.gain.exponentialRampToValueAtTime(0.0001,now+0.30);
 
-  const gain = audioContext.createGain();
+oscillator.connect(filter);
+filter.connect(gain);
+gain.connect(audioContext.destination);
 
-  oscillator.type = "sine";
+oscillator.start(now);
+oscillator.stop(now+0.31);
 
-  oscillator.frequency.setValueAtTime(
-    950,
-    now
-  );
-
-  oscillator.frequency.exponentialRampToValueAtTime(
-    520,
-    now + 0.055
-  );
-
-  oscillator.frequency.exponentialRampToValueAtTime(
-    360,
-    now + 0.17
-  );
-
-  filter.type = "lowpass";
-  filter.frequency.value = 1600;
-  filter.Q.value = 0.8;
-
-  gain.gain.setValueAtTime(
-    0.0001,
-    now
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.075,
-    now + 0.009
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001,
-    now + 0.30
-  );
-
-  oscillator.connect(filter);
-  filter.connect(gain);
-  gain.connect(audioContext.destination);
-
-  oscillator.start(now);
-  oscillator.stop(now + 0.31);
-
-  oscillator.onended = () => {
-
-    oscillator.disconnect();
-    filter.disconnect();
-    gain.disconnect();
-
-  };
+oscillator.onended=()=>{
+oscillator.disconnect();
+filter.disconnect();
+gain.disconnect();
+};
 }
 
-soundButton.addEventListener("click",async () => {
+soundButton.addEventListener("click",async()=>{
 
-  if (soundStarting) return;
+if(soundStarting)return;
 
-  if (soundEnabled) {
+if(soundEnabled){
+soundEnabled=false;
+setSoundUI(false);
+return;
+}
 
-    soundEnabled = false;
-    setSoundUI(false);
-    return;
+if(!isCountdownActive()){
+soundLabel.textContent="NO ACTIVE COUNTDOWN";
+return;
+}
 
-  }
+soundStarting=true;
 
-  if (!isCountdownActive()) {
+try{
 
-    soundLabel.textContent =
-      "NO ACTIVE COUNTDOWN";
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
 
-    return;
+if(!AudioContextClass){
+throw new Error("Web Audio unavailable");
+}
 
-  }
+if(!audioContext){
+audioContext=new AudioContextClass();
+}
 
-  soundStarting = true;
+await audioContext.resume();
 
-  try {
+if(audioContext.state!=="running"){
+throw new Error("Audio context not running");
+}
 
-    const AudioContextClass =
-      window.AudioContext ||
-      window.webkitAudioContext;
+soundEnabled=true;
+setSoundUI(true);
+lastDropSecond=Math.floor(Date.now()/1000);
+playWaterDrop();
 
-    if (!AudioContextClass) {
-      throw new Error("Web Audio unavailable");
-    }
+}catch(error){
 
-    if (!audioContext) {
-      audioContext = new AudioContextClass();
-    }
+soundEnabled=false;
+setSoundUI(false);
+soundLabel.textContent="WATER CLOCK UNAVAILABLE";
+console.warn("VRP_WATER_CLOCK=UNAVAILABLE");
 
-    await audioContext.resume();
-
-    if (audioContext.state !== "running") {
-      throw new Error("Audio context not running");
-    }
-
-    soundEnabled = true;
-
-    setSoundUI(true);
-
-    lastDropSecond =
-      Math.floor(Date.now() / 1000);
-
-    playWaterDrop();
-
-  } catch (error) {
-
-    soundEnabled = false;
-
-    setSoundUI(false);
-
-    soundLabel.textContent =
-      "WATER CLOCK UNAVAILABLE";
-
-    console.warn(
-      "VRP_WATER_CLOCK=UNAVAILABLE"
-    );
-
-  } finally {
-
-    soundStarting = false;
-
-  }
+}finally{
+soundStarting=false;
+}
 
 });
 
-function waterClockTick() {
+function waterClockTick(){
 
-  if (!soundEnabled) return;
+if(!soundEnabled)return;
 
-  if (!isCountdownActive()) {
+if(!isCountdownActive()){
+soundEnabled=false;
+setSoundUI(false);
+return;
+}
 
-    soundEnabled = false;
-    setSoundUI(false);
+if(document.hidden)return;
 
-    return;
-  }
+const second=Math.floor(Date.now()/1000);
 
-  if (document.hidden) return;
-
-  const second =
-    Math.floor(Date.now() / 1000);
-
-  if (second !== lastDropSecond) {
-
-    lastDropSecond = second;
-
-    playWaterDrop();
-
-  }
+if(second!==lastDropSecond){
+lastDropSecond=second;
+playWaterDrop();
+}
 
 }
 
-document.addEventListener("visibilitychange",() => {
-
-  if (!document.hidden) {
-
-    lastDropSecond =
-      Math.floor(Date.now() / 1000);
-
-    updateCountdown();
-
-  }
-
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden){
+lastDropSecond=Math.floor(Date.now()/1000);
+updateCountdown();
+}
 });
 
 /*
 ==================================================
 PRICING CONFIGURATION SELF-CHECK
+Checks schedule boundaries, quarterly cards
+and quarterly pricing table.
+Not contractual validation.
 ==================================================
-
-Checks client-side schedule boundaries and
-published quarterly card values.
-
-Not contractual validation or runtime qualification.
 */
 
-function verifyPricingConfiguration() {
+function verifyPricingConfiguration(){
 
-  const cases = [
+const cases=[
+[Date.UTC(2026,9,28)-1,null],
+[Date.UTC(2026,9,28),25000],
+[Date.UTC(2026,11,31,23,59,59),25000],
+[Date.UTC(2027,0,1),25000],
+[Date.UTC(2027,3,1)-1,25000],
+[Date.UTC(2027,3,1),50000],
+[Date.UTC(2027,6,1)-1,50000],
+[Date.UTC(2027,6,1),75000],
+[Date.UTC(2027,9,1)-1,75000],
+[Date.UTC(2027,9,1),100000],
+[Date.UTC(2028,0,1)-1,100000],
+[Date.UTC(2028,0,1),null]
+];
 
-    [Date.UTC(2026,9,28)-1,null],
+const boundaryCheck=cases.every(([time,expected])=>{
+const phase=findPhase(time);
+return(phase?phase.current:null)===expected;
+});
 
-    [Date.UTC(2026,9,28),25000],
+const scheduleCheck=pricingPhases.every((phase,index)=>{
+if(phase.end<=phase.start)return false;
+if(index===pricingPhases.length-1)return phase.next===null;
+const next=pricingPhases[index+1];
+return phase.end===next.start&&
+phase.next===next.current&&
+next.current-phase.current===25000;
+});
 
-    [Date.UTC(2026,11,31,23,59,59),25000],
+const cardCheck=pricingPhases.every(phase=>{
+const card=document.querySelector('[data-quarter="'+phase.key+'"]');
+if(!card)return false;
+const value=card.querySelector(".quarter-price");
+if(!value)return false;
+return value.textContent.replace(/\D/g,"")===String(phase.current);
+});
 
-    [Date.UTC(2027,0,1),25000],
+const tableCheck=pricingPhases.every(phase=>{
+const row=document.querySelector('[data-price-row="'+phase.key+'"]');
+if(!row)return false;
+const value=row.querySelector("td:last-child");
+if(!value)return false;
+return value.textContent.replace(/\D/g,"")===String(phase.current);
+});
 
-    [Date.UTC(2027,3,1)-1,25000],
+const passed=boundaryCheck&&scheduleCheck&&cardCheck&&tableCheck;
 
-    [Date.UTC(2027,3,1),50000],
+console.info("VRP_PRICING_BOUNDARY_CHECK="+(passed?"PASS":"FAIL"));
 
-    [Date.UTC(2027,6,1)-1,50000],
+return passed;
+}
 
-    [Date.UTC(2027,6,1),75000],
+/*
+==================================================
+OFFICIAL APPLICATION LINK SELF-CHECK
+Local markup verification only.
+Does not contact Tally or submit an application.
+==================================================
+*/
 
-    [Date.UTC(2027,9,1)-1,75000],
+function verifyApplicationLinks(){
 
-    [Date.UTC(2027,9,1),100000],
+const expectedURL="https://tally.so/r/ZjQLN0";
 
-    [Date.UTC(2028,0,1)-1,100000],
+const links=Array.from(document.querySelectorAll("a[href]"))
+.filter(link=>link.getAttribute("href")===expectedURL);
 
-    [Date.UTC(2028,0,1),null]
+const passed=links.length===8&&links.every(link=>
+link.target==="_blank"&&
+link.relList.contains("noopener")&&
+link.relList.contains("noreferrer")
+);
 
-  ];
+console.info("VRP_APPLICATION_LINKS="+links.length);
+console.info("VRP_APPLICATION_MARKUP_CHECK="+(passed?"PASS":"FAIL"));
 
-  const boundaryCheck = cases.every(
-    ([time,expected]) => {
-
-      const phase = findPhase(time);
-
-      return (phase ? phase.current : null)
-        === expected;
-
-    }
-  );
-
-  const scheduleCheck = pricingPhases.every(
-    (phase,index) => {
-
-      if (phase.end <= phase.start) {
-        return false;
-      }
-
-      if (index === pricingPhases.length - 1) {
-        return phase.next === null;
-      }
-
-      const next = pricingPhases[index + 1];
-
-      return phase.end === next.start &&
-        phase.next === next.current &&
-        next.current - phase.current === 25000;
-
-    }
-  );
-
-  const cardCheck = pricingPhases.every(phase => {
-
-    const card = document.querySelector(
-      '[data-quarter="' + phase.key + '"]'
-    );
-
-    if (!card) return false;
-
-    const value = card.querySelector(".quarter-price");
-
-    if (!value) return false;
-
-    return value.textContent.replace(/\D/g,"")
-      === String(phase.current);
-
-  });
-
-  const passed =
-    boundaryCheck &&
-    scheduleCheck &&
-    cardCheck;
-
-  console.info(
-    "VRP_PRICING_BOUNDARY_CHECK=" +
-    (passed ? "PASS" : "FAIL")
-  );
-
-  return passed;
+return passed;
 }
 
 /*
@@ -3802,8 +1533,9 @@ INITIALIZATION
 ==================================================
 */
 
-pricingConfigurationValid =
-  verifyPricingConfiguration();
+pricingConfigurationValid=verifyPricingConfiguration();
+
+verifyApplicationLinks();
 
 setArchitecture("normal");
 setScenario("failure");
@@ -3815,6 +1547,5 @@ setInterval(updateCountdown,250);
 setInterval(waterClockTick,100);
 
 </script>
-
 </body>
 </html>
